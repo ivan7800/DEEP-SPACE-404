@@ -1,4 +1,4 @@
-# DEEP SPACE 404 — BLACK HORIZON v2.4.0 RC
+# DEEP SPACE 404 — BLACK HORIZON v2.4.1 RC
 Simulador espacial local-first. 72 sistemas en Expanse o 24 en Clásico, cinco tripulantes, siete estaciones de mando y tres líneas narrativas. 
 [Jugar en GitHub Pages](https://ivan7800.github.io/DEEP-SPACE-404/).
 
@@ -90,3 +90,6 @@ Generated original 4×4 transparent atlas, 32×32 cells, integrated in actual EV
 
 ## 2.4 — Tactical command deck
 Viewport-centered three-column command bridge on desktop, responsive stacked layout on smaller screens. Crew portraits, health and stress, recent mission log, direct existing scan/extraction/jump commands and station links. Settings and original briefing are disclosures; all original controls remain accessible. Optional native browser fullscreen. Numeric crew markers match sidebar. No engine or save changes. Browser tests cover layout and actions; physical device and artistic review remain separate.
+
+### 2.4.1
+Desktop bridge fits the actual remaining viewport with the tactical system meters and ship controls visible; side rails scroll independently. Added viewport-height assertions after reviewing the initial screenshots.
