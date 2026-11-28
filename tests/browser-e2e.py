@@ -65,6 +65,33 @@ with sync_playwright() as p:
             page.locator('#fieldCanvas').press({'up':'ArrowUp','down':'ArrowDown','left':'ArrowLeft','right':'ArrowRight'}[key])
     assert not page.locator('#fieldActive').is_visible()
     assert page.locator('.station-tab[data-station="nav"]').is_enabled()
+    page.locator('#fieldMode').select_option('horror')
+    page.locator('#fieldStart').click()
+    assert page.locator('#fieldSurvival').is_visible()
+    assert page.locator('#fieldTitle').inner_text()=='Cripta de refrigeración'
+    assert page.locator('#fieldAir').inner_text()=='140/140'
+    assert page.locator('#fieldAmmo').inner_text()=='5'
+    page.locator('#fieldCanvas').press('q')
+    assert page.locator('#fieldStealth').get_attribute('aria-pressed')=='true'
+    page.locator('#fieldCanvas').press('ArrowRight')
+    assert page.locator('#fieldAir').inner_text()=='138/140'
+    page.reload(wait_until='networkidle')
+    if page.locator('#welcome').evaluate('(e)=>e.open'):
+        page.locator('#welcomeStart').click()
+    assert page.locator('#fieldStealth').get_attribute('aria-pressed')=='true'
+    assert page.locator('#fieldAir').inner_text()=='138/140'
+    page.evaluate("""() => { const pad={connected:true,mapping:'standard',axes:[0,0],buttons:Array.from({length:17},()=>({pressed:false}))}; Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[pad]}); window.testPad=pad; pad.buttons[15].pressed=true; }""")
+    page.wait_for_function("Number(document.getElementById('fieldSteps').textContent)>=2")
+    page.evaluate("window.testPad.buttons[15].pressed=false")
+    page.locator('#fieldCanvas').press('f')
+    assert 'blanco' in page.locator('#fieldMessage').inner_text()
+    page.set_viewport_size({'width':390,'height':844})
+    assert page.locator('#fieldPulse').is_visible()
+    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2')
+    page.set_viewport_size({'width':1280,'height':800})
+    page.once('dialog',lambda dialog:dialog.accept())
+    page.locator('#fieldAbort').click()
+    assert not page.locator('#fieldActive').is_visible()
     station('engineering')
     assert page.locator('#powerControls input').count()==4
     page.locator('#applyPower').click()

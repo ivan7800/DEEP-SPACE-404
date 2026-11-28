@@ -4,7 +4,7 @@ Simulador espacial local-first. 72 sistemas en Expanse o 24 en Clásico, cinco t
 
 ## Novedades v1.4.0
 - Survival EVA por defecto en interfaz, Clásico seleccionable y guardados activos intactos.
-- Doce variantes de escenario, cuatro nuevas; algunas reutilizan geometría reflejada de mapas existentes. Tres familias de amenazas, sigilo con coste de oxígeno, pulso con cinco cargas y espera táctica.
+- Doce escenarios diseñados manualmente, cuatro nuevos: cripta de refrigeración, refinería de la noche, osario de los ecos y relé de las voces futuras. Tres familias de amenazas, sigilo con coste de oxígeno, pulso con cinco cargas y espera táctica.
 - Registros originales, puzle de frecuencias, archivos secretos, botellas auxiliares, niebla de exploración e iluminación local. Audio sintetizado opcional por familia.
 - Mando estándar vía Gamepad API, teclado y táctil; sin certificación de hardware físico ni pisos conectados. RC por turnos, no acción continua. Guardados Survival requieren esta versión.
 
