@@ -14,7 +14,7 @@ with sync_playwright() as p:
     assert page.locator('.ship-cutaway').evaluate('(img)=>img.complete && img.naturalWidth>0')
     assert page.locator('#tacticalRooms button').count()==10
     assert page.locator('#tacticalCrew .deck-crew').count()==5
-    page.locator('[data-room="engine"]').click()
+    page.locator('#tacticalRooms [data-room="engine"]').click()
     assert page.locator('body').get_attribute('data-station')=='engineering'
     station('orbital')
     page.locator('#scan').click()

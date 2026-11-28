@@ -94,7 +94,7 @@ with sync_playwright() as p:
             station('bridge');page.locator('#campaignFight').click()
         elif s['location']==targets[ch] and kinds[ch]=='eva':
             station('surface')
-            page.locator('#fieldMode').select_option('horror')
+            page.locator('#fieldMode').select_option('rooms')
             page.locator('#expCrew1').select_option('ada')
             page.locator('#expCrew2').select_option('sam')
             page.locator('#fieldStart').click()

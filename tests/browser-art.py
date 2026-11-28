@@ -21,9 +21,9 @@ with sync_playwright() as p:
             for(const p of s.sectors){s.location=p.id;for(let i=0;i<2;i++)if(A.fieldHorrorMap(s,i)===id){found=[p.id,i];break;}if(found)break;}
             if(!found)throw Error('No actual sector for '+name);
             s.location=found[0];s.sectors[s.location].visited=true;s.sectors[s.location].scanned=true;s.discoveries=1;
-            const res=A.act(s,'fieldStart',{site:found[1],team:['ada','sam'],mode:'horror'});if(!res.ok)throw Error(res.error);
+            const res=A.act(s,'fieldStart',{site:found[1],team:['ada','sam'],mode:'horror',layoutRevision:2});if(!res.ok)throw Error(res.error);
             const state=res.state,f=state.field;
-            if(lower){f.items=['L'];f.horror.decoded=true;f.horror.deck=1;Object.assign(f,A.fieldPoint(A.FIELD_ANNEXES[id],'T'));f.horror.annexSeen=Array.from({length:187},(_,i)=>i);}
+            if(lower){f.items=['L'];f.horror.decoded=true;f.horror.deck=1;Object.assign(f,A.fieldPoint(A.ROOM_ANNEXES[id],'T'));f.horror.annexSeen=Array.from({length:187},(_,i)=>i);}
             else{f.horror.seen=Array.from({length:187},(_,i)=>i);}
             if(!A.validateSave(state))throw Error('invalid art fixture '+name);
             localStorage.setItem('deep-space-404-v1',JSON.stringify(state));

@@ -1,7 +1,7 @@
 /* DEEP SPACE 404: offline shell scoped to the GitHub Pages repository path. */
 const ROOT=new URL(self.registration.scope);
 const CACHE_PREFIX='deep-space-404-'+encodeURIComponent(ROOT.pathname)+'-';
-const CACHE=CACHE_PREFIX+'v2.1.0';
+const CACHE=CACHE_PREFIX+'v2.2.0';
 const ASSETS=['./','./index.html','./style.css','./game.js','./manifest.webmanifest','./icon.svg','./assets/backgrounds/frontier.svg','./assets/backgrounds/ash.svg','./assets/backgrounds/graveyard.svg','./assets/backgrounds/crystal.svg','./assets/backgrounds/echoes.svg','./assets/backgrounds/erebus.svg','./assets/backgrounds/threshold.svg','./assets/ships/aurora-cutaway.svg','./assets/ships/icaro.svg','./assets/ships/erebus.svg','./assets/ships/custodio.svg','./assets/sprites/eva-atlas.svg','./assets/cinematics/chapter-1.svg','./assets/cinematics/chapter-2.svg','./assets/cinematics/chapter-3.svg','./assets/cinematics/chapter-4.svg','./assets/cinematics/chapter-5.svg','./assets/cinematics/chapter-6.svg','./assets/cinematics/chapter-7.svg','./assets/cinematics/prologue-archive.svg','./assets/cinematics/prologue-ship.svg','./assets/cinematics/prologue-signal.svg','./assets/cinematics/ending-seal.svg','./assets/cinematics/ending-become.svg','./assets/cinematics/ending-cross.svg','./assets/cinematics/ending-truth.svg','./assets/cinematics/ending-archive.svg'];
 const ALLOWED=new Set(ASSETS.map(asset=>new URL(asset,ROOT).pathname));
 self.addEventListener('install',event=>{
