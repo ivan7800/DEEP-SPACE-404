@@ -14,14 +14,20 @@ with sync_playwright() as p:
     station('orbital')
     page.locator('#scan').click()
     assert page.locator('#scan').is_disabled()
+    assert page.locator('#resupply').is_enabled()
+    page.locator('#resupply').click()
+    assert page.locator('#resupply').is_disabled()
     station('nav')
     assert page.locator('#galaxyMap button').count()==72
     assert page.locator('#destinationSelect option').count()==73
     assert '72 SISTEMAS' in page.locator('#mapMode').inner_text()
     assert page.locator('.station-scene').count()==7
+    assert page.locator('.scene-nav').is_visible()
+    assert not page.locator('.bridge-viewport').is_visible()
     page.locator('#destinationSelect').select_option('71')
     assert 'RUTA' in page.locator('#routeInfo').inner_text()
     assert 'Umbral negro' in page.locator('#regionIntel').inner_text()
+    assert page.locator('#nextHop').is_enabled()
     page.locator('#galaxyMap button.connected').first.click()
     assert page.locator('#routeInfo').inner_text()
     station('surface')
@@ -45,6 +51,17 @@ with sync_playwright() as p:
         page.locator('#welcomeStart').click()
     station('orbital')
     assert page.locator('#scan').is_disabled()
+    assert page.locator('#resupply').is_disabled()
+    station('nav')
+    page.locator('#destinationSelect').select_option('71')
+    page.locator('#nextHop').click()
+    if page.locator('#decision').evaluate('(e)=>e.open'):
+        page.locator('#options button:not([disabled])').first.click()
+    assert page.locator('#destinationSelect').input_value()=='71'
+    assert page.locator('#galaxyMap .star-node.current').get_attribute('data-star-id')!='0'
+    page.set_viewport_size({'width':390,'height':844})
+    assert page.locator('#destinationSelect').is_visible()
+    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2')
     assert not errors,errors
     browser.close()
     print('E2E PASS: stations, scan, navigation, surface route if landable, engineering, crew, export, reload')
