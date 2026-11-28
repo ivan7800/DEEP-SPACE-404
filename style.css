@@ -185,3 +185,6 @@ body[data-station]:not([data-station="bridge"]) .bridge-viewport,body[data-stati
 
 /* Right rail uses intrinsic content heights so independent scrolling never overlaps controls. */
 .station-bridge>.bh-orders{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px}.station-bridge>.bh-orders>*{flex:0 0 auto;min-width:0}.bh-orders .objective{min-height:0!important;height:auto!important}.bh-orders .bh-briefing{position:relative;z-index:2}.bh-orders #objectivePanel p{overflow-wrap:anywhere}
+
+/* 2.5 exterior artwork and state-dependent damage. No pointer interception. */
+.bh-hull-damage{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.bh-hull-damage>g{opacity:0}.bh-hull-damage[data-damage="light"] .bh-wear-light,.bh-hull-damage[data-damage="heavy"] .bh-wear-light,.bh-hull-damage[data-damage="critical"] .bh-wear-light,.bh-hull-damage[data-damage="heavy"] .bh-wear-heavy,.bh-hull-damage[data-damage="critical"] .bh-wear-heavy,.bh-hull-damage[data-damage="critical"] .bh-wear-critical{opacity:1}.bh-spark{animation:bh-metal-spark 1.6s steps(2,end) infinite}@keyframes bh-metal-spark{0%,70%,100%{opacity:.3}80%,90%{opacity:1}}html[data-motion="off"] .bh-spark{animation:none}@media(prefers-reduced-motion:reduce){.bh-spark{animation:none}}

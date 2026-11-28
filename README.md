@@ -1,4 +1,4 @@
-# DEEP SPACE 404 — BLACK HORIZON v2.4.1 RC
+# DEEP SPACE 404 — BLACK HORIZON v2.5.0 RC
 Simulador espacial local-first. 72 sistemas en Expanse o 24 en Clásico, cinco tripulantes, siete estaciones de mando y tres líneas narrativas. 
 [Jugar en GitHub Pages](https://ivan7800.github.io/DEEP-SPACE-404/).
 
@@ -93,3 +93,6 @@ Viewport-centered three-column command bridge on desktop, responsive stacked lay
 
 ### 2.4.1
 Desktop bridge fits the actual remaining viewport with the tactical system meters and ship controls visible; side rails scroll independently. Added viewport-height assertions after reviewing the initial screenshots.
+
+## 2.5 — AURORA industrial art
+Matching open-deck and closed combat hull silhouette, multi-tone beveled armor, panel wear, grilles, original gun mount decoration, twin engine nacelles, markings and glass cockpit. A decorative bridge overlay reflects existing hull integrity, never intercepts input, and respects reduced motion. No new weapons, engine mechanics, rooms, or save schema changes. Artwork is authored SVG rather than hand-painted raster.
