@@ -1,6 +1,15 @@
-# DEEP SPACE 404 — AURORA v1.2.0 Expanse RC
+# DEEP SPACE 404 — AURORA v1.3.0 EVA RC
 Simulador espacial local-first. 72 sistemas en Expanse o 24 en Clásico, cinco tripulantes, siete estaciones de mando y tres líneas narrativas. 
 [Jugar en GitHub Pages](https://ivan7800.github.io/DEEP-SPACE-404/).
+
+## Novedades v1.3.0
+- Exploración directa EVA en 2D con ocho mapas fijos diseñados manualmente: hielo, desierto, selva, fundición volcánica, santuario errante, estación orbital, pecio y plataforma atmosférica.
+- Movimiento por casillas, colisiones, mamparo con tarjeta, guardián con patrulla, zonas peligrosas, oxígeno e integridad del traje.
+- Inventario de campo: objetivo, tarjeta, registro científico, repuestos y kit médico. El botín se entrega al volver a la esclusa; la evacuación pierde la carga.
+- Controles por teclado (WASD/flechas, E/espacio) y botones táctiles. Guardado de posición e inventario a cada acción; las expediciones tácticas clásicas continúan disponibles.
+- Despliega tras escanear y seleccionar enclave y equipo. Durante EVA la nave no puede realizar otras operaciones. Cada enclave es de uso único incluso si evacúas.
+- Ocho mapas reutilizados según bioma y enclave, no 144 mapas únicos. Exploración por turnos, no combate armado ni movimiento continuo. Compatible con esquema 5; las partidas antiguas sin EVA se mantienen. Una partida guardada durante EVA requiere v1.3.0 o posterior.
+- RC: equilibrio, arte visual en dispositivos físicos y campaña humana completa pendientes.
 
 ## Novedades v1.2.0
 - Nueva expedición Expanse por defecto: 72 sistemas, siete regiones conectadas y 20 hitos con identidad propia. Los mundos secundarios varían por semilla; los corredores se diseñan manualmente.
