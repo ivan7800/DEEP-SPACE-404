@@ -36,6 +36,34 @@ with sync_playwright() as p:
         page.locator('#surfaceRoutes button').nth(1).click()
         assert '16 oxígeno' in page.locator('#expOdds').inner_text()
         assert page.locator('#surfaceRoutes button').nth(1).get_attribute('aria-pressed')=='true'
+    page.locator('#fieldStart').click()
+    assert page.locator('#fieldActive').is_visible()
+    assert page.locator('#fieldCanvas').is_visible()
+    assert page.locator('.station-tab[data-station="nav"]').is_disabled()
+    page.locator('#fieldCanvas').press('ArrowLeft')
+    assert 'bloqueado' in page.locator('#fieldMessage').inner_text()
+    page.locator('#fieldCanvas').press('ArrowDown')
+    assert page.locator('#fieldSteps').inner_text()=='1'
+    page.reload(wait_until='networkidle')
+    if page.locator('#welcome').evaluate('(e)=>e.open'):
+        page.locator('#welcomeStart').click()
+    assert page.locator('#fieldActive').is_visible()
+    assert page.locator('#fieldSteps').inner_text()=='1'
+    page.set_viewport_size({'width':390,'height':844})
+    assert page.locator('#fieldCanvas').is_visible()
+    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2')
+    page.locator('[data-field-dir="up"]').click()
+    assert page.locator('#fieldSteps').inner_text()=='2'
+    page.locator('[data-field-dir="down"]').click()
+    assert page.locator('#fieldSteps').inner_text()=='3'
+    page.set_viewport_size({'width':1280,'height':800})
+    for key in ["down","right","down","down","down","down","left","E","right","right","right","right","right","right","up","up","right","right","down","down","right","right","up","up","right","right","right","right","E","left","left","left","down","down","left","left","left","up","up","left","left","left","left","up","up","up","up","left","left","left","left","E"]:
+        if key=='E':
+            page.locator('#fieldCanvas').press('e')
+        else:
+            page.locator('#fieldCanvas').press({'up':'ArrowUp','down':'ArrowDown','left':'ArrowLeft','right':'ArrowRight'}[key])
+    assert not page.locator('#fieldActive').is_visible()
+    assert page.locator('.station-tab[data-station="nav"]').is_enabled()
     station('engineering')
     assert page.locator('#powerControls input').count()==4
     page.locator('#applyPower').click()

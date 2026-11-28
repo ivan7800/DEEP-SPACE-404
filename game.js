@@ -203,11 +203,272 @@ function missionEnding(s){
  if(a.garden.resolution==='study')return {id:'memory',title:'El jardín recuerda',text:'El atlas contiene recuerdos de una humanidad que aún no existe.'};
  return {id:'signal',title:'La última señal',text:'Los supervivientes transmiten la verdad. Desde la Tierra llega una respuesta imposible.'};
 }
+// EVA: eight fixed, authored levels. Movement, collision and loot are authoritative in the engine.
+const FIELD_MAPS={
+ "ice": {
+  "name": "Estación bajo el hielo",
+  "description": "Una fractura conecta la esclusa con un laboratorio sepultado.",
+  "palette": [
+   "#142c3e",
+   "#25475b",
+   "#558598",
+   "#a5d9e9",
+   "#1c697e"
+  ],
+  "rows": [
+   "#################",
+   "#S....#....L....#",
+   "#.##..#.######..#",
+   "#..#..#.....C#..#",
+   "##.#..#####..####",
+   "#..#......#..D.O#",
+   "#..####.#.#..####",
+   "#K......#....M..#",
+   "#..~~~..#####...#",
+   "#.....PPP.......#",
+   "#################"
+  ]
+ },
+ "desert": {
+  "name": "Complejo de sílice",
+  "description": "Ruinas mineras rodeadas por dunas abrasivas y un santuario clausurado.",
+  "palette": [
+   "#30271e",
+   "#554537",
+   "#8d6a48",
+   "#d9bd80",
+   "#955b36"
+  ],
+  "rows": [
+   "#################",
+   "#S...#.......#O##",
+   "#.##.#.#####.#D.#",
+   "#....#....L#....#",
+   "####.####..###..#",
+   "#....C..#.......#",
+   "#.#####.#####.###",
+   "#K....#.....#...#",
+   "#..~~~..###.PPP.#",
+   "#.....M.........#",
+   "#################"
+  ]
+ },
+ "forest": {
+  "name": "Invernadero de los ausentes",
+  "description": "Raíces y túneles de mantenimiento rodean una muestra imposible.",
+  "palette": [
+   "#142f27",
+   "#25483a",
+   "#58765a",
+   "#a0ce8b",
+   "#467748"
+  ],
+  "rows": [
+   "#################",
+   "#S..L....#...#O##",
+   "###.###..#..##D.#",
+   "#...#....#..#...#",
+   "#.#.#.##.#..#...#",
+   "#.#.#....#..#...#",
+   "#.#.####.#..#C..#",
+   "#K#......#..##..#",
+   "#...~~~.....PPP.#",
+   "#.....M.........#",
+   "#################"
+  ]
+ },
+ "lava": {
+  "name": "Fundición de ceniza",
+  "description": "Galerías de extracción junto a una cámara térmica inestable.",
+  "palette": [
+   "#30232b",
+   "#55333b",
+   "#82605b",
+   "#e9b079",
+   "#b84d38"
+  ],
+  "rows": [
+   "#################",
+   "#S......#....#O.#",
+   "#.####..#.#####D#",
+   "#....#..#...C...#",
+   "####.#..####.####",
+   "#L...#..........#",
+   "#.######.###.##.#",
+   "#K.......#...#M.#",
+   "#..~~~...#.PPP..#",
+   "#...............#",
+   "#################"
+  ]
+ },
+ "rogue": {
+  "name": "Santuario sin estrella",
+  "description": "Pasillos excavados en roca negra. La baliza se activa sin energía.",
+  "palette": [
+   "#202338",
+   "#383e53",
+   "#67718b",
+   "#b8bde2",
+   "#604b83"
+  ],
+  "rows": [
+   "#################",
+   "#S...#.....#..#O#",
+   "#.##.#.###.#.##D#",
+   "#....#.#L#.#....#",
+   "##.###.#.#.####.#",
+   "#K.....#.#......#",
+   "#.######.####.#.#",
+   "#....C.......#..#",
+   "#.~~~.#####..PPP#",
+   "#.....M.........#",
+   "#################"
+  ]
+ },
+ "station": {
+  "name": "Estación orbital abandonada",
+  "description": "Esclusas, enfermería, sala de servidores y puente de comunicaciones.",
+  "palette": [
+   "#192b34",
+   "#354754",
+   "#667c87",
+   "#a4d5ce",
+   "#3e7882"
+  ],
+  "rows": [
+   "#################",
+   "#S....#..L......#",
+   "#.##..#..####...#",
+   "#.....#.....#...#",
+   "###.#######.#.###",
+   "#K..#C......#...#",
+   "#.#.#.#######.#D#",
+   "#.#...........#O#",
+   "#.####.~~~.##.###",
+   "#M.....PPP......#",
+   "#################"
+  ]
+ },
+ "wreck": {
+  "name": "Pecio de la flota perdida",
+  "description": "Un carguero sin tripulación, con mamparos dañados y una bodega sellada.",
+  "palette": [
+   "#282733",
+   "#3c4050",
+   "#777687",
+   "#e2c89e",
+   "#8f634b"
+  ],
+  "rows": [
+   "#################",
+   "#S....#.....#..##",
+   "#.###.#.###.#.#O#",
+   "#...#...#L#...#D#",
+   "###.#####.#####.#",
+   "#K....C.........#",
+   "#.#######.####..#",
+   "#.......#....#..#",
+   "#..~~~..#.PPP#..#",
+   "#M..............#",
+   "#################"
+  ]
+ },
+ "gas": {
+  "name": "Plataforma de investigación atmosférica",
+  "description": "Una plataforma suspendida sobre las capas altas del gigante gaseoso.",
+  "palette": [
+   "#282c44",
+   "#424866",
+   "#747da4",
+   "#c9c3e9",
+   "#725eaa"
+  ],
+  "rows": [
+   "#################",
+   "#S...#......L...#",
+   "#.##.#.######...#",
+   "#....#......#...#",
+   "####.#####..###.#",
+   "#K..C....#......#",
+   "#.#####..#.####D#",
+   "#.....#....#..#O#",
+   "#.~~~.####.#.####",
+   "#M.......PPP....#",
+   "#################"
+  ]
+ }
+};
+const FIELD_DIRECTIONS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+function fieldMapId(s,site){
+ const p=current(s);if(p.biome==='Ruinas orbitales')return site===0?'station':'wreck';
+ if(p.biome==='Gigante gaseoso')return 'gas';
+ return {'Océano subglacial':'ice','Desierto cristalino':'desert','Mundo selvático':'forest','Luna volcánica':'lava','Planeta errante':'rogue'}[p.biome]||null;
+}
+function fieldTile(map,x,y){return map?.rows[y]?.[x]||'#';}
+function fieldPoint(map,token){for(let y=0;y<map.rows.length;y++){const x=map.rows[y].indexOf(token);if(x>=0)return {x,y};}return null;}
+function fieldPatrol(map,step){const path=[];map.rows.forEach((row,y)=>[...row].forEach((v,x)=>{if(v==='P')path.push({x,y});}));if(path.length<2)return path[0]||null;const period=(path.length-1)*2,idx=step%period;return path[idx<path.length?idx:period-idx];}
+function fieldCanEnter(f,x,y){const tile=fieldTile(FIELD_MAPS[f.map],x,y);return tile!=='#'&&(tile!=='D'||f.items.includes('K'));}
+function fieldReady(s,site,team){
+ const p=current(s);if(s.gameOver||s.pending||s.field||!p.scanned||!Number.isInteger(site)||!p.sites[site]||p.sites[site].completed||!fieldMapId(s,site))return false;
+ return Array.isArray(team)&&team.length===2&&new Set(team).size===2&&team.every(id=>s.crew.some(c=>c.id===id&&c.health>=20))&&s.resources.oxygen>=12&&s.resources.food>=8;
+}
+function fieldFinish(s,returned,reason){
+ const f=s.field,p=current(s),site=p.sites[f.site],success=returned&&f.items.includes('O');
+ site.completed=true;site.outcome=success?'success':'failure';
+ if(returned){const data=(success?site.reward:0)+(f.items.includes('L')?5:0),parts=f.items.includes('C')?6:0;charge(s,{data,parts});if(data||parts)note(s,`RECUPERACIÓN EVA: +${data} datos, +${parts} repuestos.`,'success');}
+ const damage=returned?Math.ceil((100-f.health)/5):Math.max(18,Math.ceil((100-f.health)/4));
+ for(const id of f.team)personal(s,id,{health:-damage,fatigue:15,stress:success?4:14,morale:success?7:-6});
+ s.expeditionHistory.unshift({day:s.day,sector:s.location,site:site.title,team:[...f.team],approach:'cautious',success});s.expeditionHistory=s.expeditionHistory.slice(0,60);
+ if(success)narrativeDiscover(s,'surface');
+ history(s,`EVA · ${FIELD_MAPS[f.map].name}: ${reason}.`);
+ delete s.field;ticking(s,1);
+}
+function fieldAdvance(s,cost){
+ const f=s.field,map=FIELD_MAPS[f.map];f.steps++;f.oxygen=Math.max(0,f.oxygen-cost);
+ const patrol=fieldPatrol(map,f.steps);if(patrol&&patrol.x===f.x&&patrol.y===f.y){f.health=Math.max(0,f.health-24);f.message='Contacto con guardián: traje dañado. Evita su ruta de patrulla.';}
+ if(f.oxygen===0||f.health===0)fieldFinish(s,false,'Extracción de emergencia; carga perdida');
+}
+function validateField(s){
+ if(s.field===undefined)return true;const f=s.field;if(!f||typeof f!=='object'||Array.isArray(f)||s.gameOver||s.pending)return false;
+ const p=current(s),map=Object.hasOwn(FIELD_MAPS,f.map)?FIELD_MAPS[f.map]:null;
+ if(!map||!p.scanned||f.sector!==s.location||!Number.isInteger(f.site)||!p.sites[f.site]||p.sites[f.site].completed||fieldMapId(s,f.site)!==f.map)return false;
+ if(!Array.isArray(f.team)||f.team.length!==2||new Set(f.team).size!==2||!f.team.every(id=>s.crew.some(c=>c.id===id&&c.health>=20)))return false;
+ if(!Number.isInteger(f.x)||!Number.isInteger(f.y)||!Array.isArray(f.items)||f.items.length>5||new Set(f.items).size!==f.items.length||!f.items.every(k=>['K','O','C','M','L'].includes(k))||!fieldCanEnter(f,f.x,f.y))return false;
+ return Number.isInteger(f.oxygen)&&f.oxygen>0&&f.oxygen<=100&&Number.isInteger(f.health)&&f.health>0&&f.health<=100&&Number.isInteger(f.steps)&&f.steps>=0&&f.steps<=100&&typeof f.message==='string'&&f.message.length<=220&&(!f.items.includes('O')||f.items.includes('K'));
+}
+
 function act(state,type,payload={}){
 if(state.gameOver)return fail('La expedición ha terminado. Inicia una nueva misión.');
 if(state.pending && type!=='resolve')return fail('Hay una decisión de mando pendiente.');
+if(state.field&&!['fieldMove','fieldInteract','fieldAbort'].includes(type))return fail('El equipo está fuera de AURORA. Regresa o evacúa antes de continuar.');
+if(!state.field&&['fieldMove','fieldInteract','fieldAbort'].includes(type))return fail('No hay expedición EVA activa.');
 const s=copy(state);let p=current(s);
 switch(type){
+case 'fieldStart':{
+ if(!fieldReady(s,payload.site,payload.team))return fail('Escanea el sector, elige un enclave pendiente y dos especialistas sanos. Requiere 12 oxígeno y 8 raciones.');
+ const mapId=fieldMapId(s,payload.site),start=fieldPoint(FIELD_MAPS[mapId],'S');
+ charge(s,{oxygen:-12,food:-8});s.field={map:mapId,sector:s.location,site:payload.site,team:[...payload.team],x:start.x,y:start.y,oxygen:100,health:100,steps:0,items:[],message:'Esclusa abierta. Busca la tarjeta, abre la cámara, recupera el objetivo y vuelve.'};
+ note(s,'EVA iniciada: '+FIELD_MAPS[mapId].name,'signal');break;
+}
+case 'fieldMove':{
+ const f=s.field,map=FIELD_MAPS[f.map],dir=Object.hasOwn(FIELD_DIRECTIONS,payload.direction)?FIELD_DIRECTIONS[payload.direction]:null;if(!dir)return fail('Dirección inválida.');
+ const x=f.x+dir[0],y=f.y+dir[1],tile=fieldTile(map,x,y);
+ if(!fieldCanEnter(f,x,y))return fail(tile==='D'?'Mamparo sellado: encuentra la tarjeta.':'Paso bloqueado.');
+ f.x=x;f.y=y;f.message=tile==='~'?'Zona peligrosa: pérdida de oxígeno y daño al traje.':tile==='S'?'Esclusa de retorno. Interactúa para finalizar.':['K','O','C','M','L'].includes(tile)&&!f.items.includes(tile)?'Objeto a tus pies. Pulsa INTERACTUAR.':'Avance confirmado.';
+ if(tile==='~')f.health=Math.max(0,f.health-10);
+ fieldAdvance(s,tile==='~'?5:1);break;
+}
+case 'fieldInteract':{
+ const f=s.field,tile=fieldTile(FIELD_MAPS[f.map],f.x,f.y);
+ if(tile==='S'){if(f.steps===0)return fail('Explora antes de volver, o usa evacuación.');fieldFinish(s,true,f.items.includes('O')?'Objetivo recuperado y equipo a salvo':'Retirada sin objetivo principal');break;}
+ if(!['K','O','C','M','L'].includes(tile)||f.items.includes(tile))return fail('Nada pendiente que recoger aquí.');
+ if(tile==='O'&&!f.items.includes('K'))return fail('El terminal requiere autorización de la tarjeta.');
+ f.items.push(tile);
+ if(tile==='M'){f.health=Math.min(100,f.health+35);f.message='Kit médico: traje estabilizado (+35 integridad).';}
+ else f.message=({K:'Tarjeta recuperada. El mamparo de seguridad está desbloqueado.',O:'Objetivo asegurado. Regresa a la esclusa.',C:'Caja de repuestos asegurada. Extráela a la nave.',L:'Registro científico recuperado. Extráelo a la nave.'})[tile];
+ fieldAdvance(s,1);break;
+}
+case 'fieldAbort':fieldFinish(s,false,'Evacuación de emergencia; carga perdida');break;
 case 'expedition':{
  if(!p.scanned)return fail('Escanea el planeta antes de desplegar una expedición.');
  if(!LANDABLE.includes(p.biome))return fail('Este entorno no permite aterrizar.');
@@ -294,7 +555,7 @@ function safeShape(s){
   return true;
  }catch{return false;}
 }
-function validateSave(s){if(!safeShape(s)||!s||typeof s!=='object'||s.schemaVersion!==VERSION||!Array.isArray(s.sectors)||!Array.isArray(s.crew)||!s.resources||!s.systems||!Number.isInteger(s.location)||s.location<0||s.location>=s.sectors.length||s.sectors.length>10000||s.crew.length!==5||!Array.isArray(s.galaxy)||s.galaxy.length!==s.sectors.length||![24,72].includes(s.sectors.length)||!s.galaxy.every((n,i)=>n&&n.id===i&&Number.isFinite(n.x)&&Number.isFinite(n.y)&&Array.isArray(n.links)&&n.links.every(j=>Number.isInteger(j)&&j>=0&&j<s.galaxy.length&&s.galaxy[j]?.links.includes(i)))||typeof s.seed!=='string'||s.seed.length>80||!Array.isArray(s.log)||s.log.length>80)return false;if(!s.sectors.every(p=>typeof p.emergencyFuelUsed==='boolean'))return false;if(isExpanse(s)&&(!s.sectors.every(p=>typeof p.resupplyUsed==='boolean')||s.galaxy.some(n=>n.x<0||n.x>100||n.y<0||n.y>100||n.links.includes(n.id)||new Set(n.links).size!==n.links.length)))return false;if(isExpanse(s)){const seen=new Set([0]),todo=[0];while(todo.length)for(const next of s.galaxy[todo.pop()].links)if(!seen.has(next)){seen.add(next);todo.push(next);}if(seen.size!==72)return false;}if(!Array.isArray(s.expeditionHistory)||s.expeditionHistory.length>60||!s.sectors.every((p,i)=>Array.isArray(p.sites)&&p.sites.length===2&&p.sites.every((site,j)=>site.id===j&&typeof site.title==='string'&&Number.isInteger(site.difficulty)&&Number.isInteger(site.reward)&&typeof site.completed==='boolean'&&[null,'success','failure'].includes(site.outcome))))return false;if(!s.engineering||!s.engineering.allocation||!s.engineering.levels||!Array.isArray(s.engineering.research)||!Number.isInteger(s.engineering.cascades)||s.engineering.cascades<0||s.engineering.research.length>3||!s.engineering.research.every(k=>Object.hasOwn(RESEARCH,k))||new Set(s.engineering.research).size!==s.engineering.research.length||POWER_KEYS.some(k=>!Number.isInteger(s.engineering.allocation[k])||s.engineering.allocation[k]<5||s.engineering.allocation[k]>70||!Number.isInteger(s.engineering.levels[k])||s.engineering.levels[k]<1||s.engineering.levels[k]>3)||POWER_KEYS.reduce((v,k)=>v+s.engineering.allocation[k],0)!==100)return false;if(!s.narrative||!Array.isArray(s.narrative.delayed)||s.narrative.delayed.length>20||!Array.isArray(s.narrative.history)||s.narrative.history.length>48||!STORY_ARCS.every(a=>{const v=s.narrative.arcs?.[a.id];return v&&Number.isInteger(v.stage)&&v.stage>=0&&v.stage<=4&&Number.isInteger(v.clues)&&v.clues>=0&&v.clues<=3&&[null,'share','seal','study'].includes(v.choice)&&[null,'share','seal','study'].includes(v.resolution);})||!s.relations||!Array.isArray(s.crewHistory)||s.crewHistory.length>40||!PAIRS.every(k=>Number.isInteger(s.relations[k])&&s.relations[k]>=0&&s.relations[k]<=100)||!s.crew.every(c=>['auto','bridge','engineering','science','medical'].includes(c.assignment)&&['health','morale','fatigue','loyalty','stress'].every(k=>Number.isFinite(c[k])&&c[k]>=0&&c[k]<=100)))return false;return [...Object.values(s.resources),...Object.values(s.systems)].every(v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=999);}
+function validateSave(s){if(!safeShape(s)||!s||typeof s!=='object'||s.schemaVersion!==VERSION||!Array.isArray(s.sectors)||!Array.isArray(s.crew)||!s.resources||!s.systems||!Number.isInteger(s.location)||s.location<0||s.location>=s.sectors.length||s.sectors.length>10000||s.crew.length!==5||!Array.isArray(s.galaxy)||s.galaxy.length!==s.sectors.length||![24,72].includes(s.sectors.length)||!s.galaxy.every((n,i)=>n&&n.id===i&&Number.isFinite(n.x)&&Number.isFinite(n.y)&&Array.isArray(n.links)&&n.links.every(j=>Number.isInteger(j)&&j>=0&&j<s.galaxy.length&&s.galaxy[j]?.links.includes(i)))||typeof s.seed!=='string'||s.seed.length>80||!Array.isArray(s.log)||s.log.length>80)return false;if(!s.sectors.every(p=>typeof p.emergencyFuelUsed==='boolean'))return false;if(isExpanse(s)&&(!s.sectors.every(p=>typeof p.resupplyUsed==='boolean')||s.galaxy.some(n=>n.x<0||n.x>100||n.y<0||n.y>100||n.links.includes(n.id)||new Set(n.links).size!==n.links.length)))return false;if(isExpanse(s)){const seen=new Set([0]),todo=[0];while(todo.length)for(const next of s.galaxy[todo.pop()].links)if(!seen.has(next)){seen.add(next);todo.push(next);}if(seen.size!==72)return false;}if(!Array.isArray(s.expeditionHistory)||s.expeditionHistory.length>60||!s.sectors.every((p,i)=>Array.isArray(p.sites)&&p.sites.length===2&&p.sites.every((site,j)=>site.id===j&&typeof site.title==='string'&&Number.isInteger(site.difficulty)&&Number.isInteger(site.reward)&&typeof site.completed==='boolean'&&[null,'success','failure'].includes(site.outcome))))return false;if(!s.engineering||!s.engineering.allocation||!s.engineering.levels||!Array.isArray(s.engineering.research)||!Number.isInteger(s.engineering.cascades)||s.engineering.cascades<0||s.engineering.research.length>3||!s.engineering.research.every(k=>Object.hasOwn(RESEARCH,k))||new Set(s.engineering.research).size!==s.engineering.research.length||POWER_KEYS.some(k=>!Number.isInteger(s.engineering.allocation[k])||s.engineering.allocation[k]<5||s.engineering.allocation[k]>70||!Number.isInteger(s.engineering.levels[k])||s.engineering.levels[k]<1||s.engineering.levels[k]>3)||POWER_KEYS.reduce((v,k)=>v+s.engineering.allocation[k],0)!==100)return false;if(!s.narrative||!Array.isArray(s.narrative.delayed)||s.narrative.delayed.length>20||!Array.isArray(s.narrative.history)||s.narrative.history.length>48||!STORY_ARCS.every(a=>{const v=s.narrative.arcs?.[a.id];return v&&Number.isInteger(v.stage)&&v.stage>=0&&v.stage<=4&&Number.isInteger(v.clues)&&v.clues>=0&&v.clues<=3&&[null,'share','seal','study'].includes(v.choice)&&[null,'share','seal','study'].includes(v.resolution);})||!s.relations||!Array.isArray(s.crewHistory)||s.crewHistory.length>40||!PAIRS.every(k=>Number.isInteger(s.relations[k])&&s.relations[k]>=0&&s.relations[k]<=100)||!s.crew.every(c=>['auto','bridge','engineering','science','medical'].includes(c.assignment)&&['health','morale','fatigue','loyalty','stress'].every(k=>Number.isFinite(c[k])&&c[k]>=0&&c[k]<=100)))return false;return validateField(s)&&[...Object.values(s.resources),...Object.values(s.systems)].every(v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=999);}
 
 // GALAXY v0.2: deterministic undirected network, with guaranteed connectivity.
 function galaxy(seed,count=24){
@@ -394,7 +655,7 @@ document.addEventListener('visibilitychange',()=>syncAmbience());
 function showFTL(){if(!prefs.motion)return;const overlay=$('ftlOverlay');if(ftlTimer)clearTimeout(ftlTimer);overlay.classList.add('active');ftlTimer=setTimeout(()=>overlay.classList.remove('active'),1050);}syncPrefs();$('theme').addEventListener('change',e=>{prefs.theme=e.target.value;persistPrefs();syncPrefs();});$('audioToggle').addEventListener('click',()=>{prefs.audio=!prefs.audio;persistPrefs();syncPrefs();if(prefs.audio)sound('confirm');syncAmbience(true);});$('motionToggle').addEventListener('click',()=>{prefs.motion=!prefs.motion;persistPrefs();syncPrefs();if(!prefs.motion)$('ftlOverlay').classList.remove('active');});let s;let invalidLocalSave=false;try{const raw=localStorage.getItem(STORE);const saved=raw?JSON.parse(raw):null;const restored=saved?upgradeSave(saved):null;invalidLocalSave=!!raw&&!restored;if(invalidLocalSave){try{if(!localStorage.getItem(DAMAGED_BACKUP))localStorage.setItem(DAMAGED_BACKUP,raw);}catch{}}s=restored||initial('404-ODYSSEY','expanse');}catch{invalidLocalSave=true;try{const raw=localStorage.getItem(STORE);if(raw&&!localStorage.getItem(DAMAGED_BACKUP))localStorage.setItem(DAMAGED_BACKUP,raw);}catch{}s=initial('404-ODYSSEY','expanse');}let selected=null;let activeStation=prefs.station||'bridge';
 
 const STATION_NAMES={bridge:'PUENTE DE MANDO',nav:'CARTA ESTELAR',orbital:'OPERACIONES ORBITALES',surface:'SUPERFICIE PLANETARIA',engineering:'INGENIERÍA',crew:'TRIPULACIÓN',anomalies:'ANOMALÍAS Y BITÁCORA'};
-function switchStation(station,{focus=false}={}){const allowed=Object.keys(STATION_NAMES);if(!allowed.includes(station))station='bridge';const changed=activeStation!==station;activeStation=station;document.body.dataset.station=station;prefs.station=station;persistPrefs();document.querySelectorAll('.station-tab').forEach(button=>{const active=button.dataset.station===station;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));if(focus&&active)button.focus({preventScroll:true});});document.querySelectorAll('.station-view').forEach(view=>{const visible=view.dataset.station===station;view.hidden=!visible;if(visible){view.classList.add('is-revealed');if(changed&&prefs.motion){view.classList.remove('deck-enter');void view.offsetWidth;view.classList.add('deck-enter');}}});const heading=$('activeStationName');if(heading)heading.textContent=STATION_NAMES[station];const serial=$('activeStationNumber');if(serial)serial.textContent=`ESTACIÓN ${String(allowed.indexOf(station)+1).padStart(2,'0')} / 07`;syncAmbience();}
+function switchStation(station,{focus=false}={}){if(s.field)station='surface';const allowed=Object.keys(STATION_NAMES);if(!allowed.includes(station))station='bridge';const changed=activeStation!==station;activeStation=station;document.body.dataset.station=station;prefs.station=station;persistPrefs();document.querySelectorAll('.station-tab').forEach(button=>{const active=button.dataset.station===station;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));if(focus&&active)button.focus({preventScroll:true});});document.querySelectorAll('.station-view').forEach(view=>{const visible=view.dataset.station===station;view.hidden=!visible;if(visible){view.classList.add('is-revealed');if(changed&&prefs.motion){view.classList.remove('deck-enter');void view.offsetWidth;view.classList.add('deck-enter');}}});const heading=$('activeStationName');if(heading)heading.textContent=STATION_NAMES[station];const serial=$('activeStationNumber');if(serial)serial.textContent=`ESTACIÓN ${String(allowed.indexOf(station)+1).padStart(2,'0')} / 07`;syncAmbience();}
 
 function stationForTarget(selector){const direct=document.querySelector(selector);const stationView=direct?.closest?.('.station-view');if(stationView)return stationView.dataset.station;const fallbackMap={"#scan":'orbital',"#harvest":'orbital',"#jump":'orbital',"#surfacePanel":'surface',"#engineeringPanel":'engineering',"#objectivePanel":'bridge',"#galaxyTitle":'nav'};return fallbackMap[selector]||'bridge';}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
@@ -402,7 +663,7 @@ let toastTimer=null;function setBanner(t){$('banner').textContent=t;const toast=
 function save(){try{localStorage.setItem(STORE,JSON.stringify(s));}catch{setBanner('No se ha podido guardar la partida. Exporta una copia de seguridad.');}}
 let eventTimer=null;function showMissionEvent(kicker,title,detail,danger=false){const box=$('missionEvent');if(!box)return;clearTimeout(eventTimer);$('eventKicker').textContent=kicker;$('eventTitle').textContent=title;$('eventDetail').textContent=detail;box.classList.toggle('is-danger',danger);box.hidden=false;box.classList.remove('event-appear');void box.offsetWidth;box.classList.add('event-appear');eventTimer=setTimeout(()=>{box.hidden=true;},6600);}
 function describeAction(type,before,after){const old=before.resources,newRes=after.resources,changes=Object.keys(newRes).filter(k=>newRes[k]!==old[k]).map(k=>`${LABEL[k]||k} ${newRes[k]>old[k]?'+':''}${newRes[k]-old[k]}`);const summary=changes.slice(0,3).join(' · ')||`Día ${after.day} · Sistemas sincronizados`;const titles={scan:'ESCANEO COMPLETADO',harvest:'RECURSOS RECUPERADOS',jump:'SALTO FTL COMPLETADO',expedition:'EXPEDICIÓN FINALIZADA',repair:'REPARACIÓN EJECUTADA',rest:'TRIPULACIÓN EN DESCANSO',counsel:'APOYO REALIZADO',mediate:'MEDIACIÓN COMPLETADA',research:'INVESTIGACIÓN COMPLETADA',story:'PROTOCOLO NARRATIVO',resolve:'DECISIÓN REGISTRADA',end:'TRANSMISIÓN DEL ATLAS',fuelRecovery:'PLASMA DE EMERGENCIA'};const title=titles[type];if(!title)return;let detail=summary;if(type==='scan')detail=`${current(after).name} · ${current(after).biome} · ${summary}`;if(type==='jump')detail=`Nueva posición: ${current(after).name} · ${summary}`;if(type==='expedition')detail=`Informe de superficie recibido · ${summary}`;if(after.pending)detail+=' · Decisión de mando pendiente';showMissionEvent('AURORA AI // INFORME DE OPERACIÓN',title,detail,after.systems.hull<35||after.systems.life<35||after.gameOver&&!after.victory);}
-function run(type,payload,{keepDestination=false}={}){const before=s;const outcome=act(s,type,payload);if(!outcome.ok){setBanner(outcome.error);return;}s=outcome.state;if(type==='jump'){if(!keepDestination||selected===s.location)selected=null;showFTL();sound('jump');}else if(s.gameOver&&!s.victory)sound('danger');else sound('confirm');setBanner(s.gameOver?s.victory?'MISIÓN COMPLETADA · El atlas está a salvo.':'MISIÓN TERMINADA · La AURORA-404 se ha perdido.':'');save();render();describeAction(type,before,s);} 
+function run(type,payload,{keepDestination=false}={}){const before=s;const outcome=act(s,type,payload);if(!outcome.ok){setBanner(outcome.error);return;}s=outcome.state;if(type==='fieldStart')switchStation('surface');if(type==='jump'){if(!keepDestination||selected===s.location)selected=null;showFTL();sound('jump');}else if(s.gameOver&&!s.victory)sound('danger');else sound('confirm');setBanner(s.gameOver?s.victory?'MISIÓN COMPLETADA · El atlas está a salvo.':'MISIÓN TERMINADA · La AURORA-404 se ha perdido.':'');save();render();describeAction(type,before,s);} 
 function renderMap(){
  const map=$('galaxyMap');map.replaceChildren();const expanded=isExpanse(s);map.classList.toggle('expanse-map',expanded);$('mapMode').textContent=expanded?'EXPANSE · 72 SISTEMAS / 7 REGIONES':'CLÁSICO · 24 SISTEMAS';
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('preserveAspectRatio','none');
@@ -423,16 +684,18 @@ function renderMap(){
 $('destinationSelect').addEventListener('change',()=>{selected=$('destinationSelect').value===''?null:Number($('destinationSelect').value);render();});$('nextHop').addEventListener('click',()=>{const hop=routeAdvisory(s,selected)?.outward.path[1];if(hop!==undefined)run('jump',{target:hop},{keepDestination:true});});$('resupply').addEventListener('click',()=>run('resupply'));
 let surfaceSelection=null,surfaceSector=-1,surfaceRoute='direct';
 function renderSurface(p){
- const holder=$('expeditionSites');holder.replaceChildren();const canLand=LANDABLE.includes(p.biome);
- $('surfaceInfo').textContent=!p.scanned?'Escanea primero el mundo para localizar puntos de interés.':!canLand?'Entorno no apto para aterrizaje: utiliza la exploración orbital.':`Bioma: ${p.biome} · Riesgo ${p.risk}/4 · Elige enclave, equipo y ruta.`;
+ renderField();const evaActive=!!s.field;$('surfacePlanning').hidden=evaActive;if(evaActive)return;
+ const holder=$('expeditionSites');holder.replaceChildren();const canLand=LANDABLE.includes(p.biome),canEVA=!!fieldMapId(s,0);
+ $('surfaceInfo').textContent=!p.scanned?'Escanea primero el mundo para localizar puntos de interés.':!canLand?'Acceso mediante EVA orbital: estación, plataforma o pecio.':`Bioma: ${p.biome} · Riesgo ${p.risk}/4 · Elige enclave, equipo y ruta.`;
  if(surfaceSector!==s.location){surfaceSector=s.location;surfaceSelection=null;surfaceRoute='direct';}
  if(!p.sites.some(x=>x.id===surfaceSelection&&!x.completed))surfaceSelection=p.sites.find(x=>!x.completed)?.id??null;
  const t1=$('expCrew1'),t2=$('expCrew2');for(const select of [t1,t2]){const keep=select.value;select.replaceChildren();for(const c of s.crew){const o=el('option','',`${c.name} · ${c.role} · Salud ${c.health}%`);o.value=c.id;select.append(o);}select.value=s.crew.some(c=>c.id===keep)?keep:(select===t1?'sam':'ada');}
  if(t1.value===t2.value)t2.value=s.crew.find(c=>c.id!==t1.value)?.id||'';
  for(const site of p.sites){
  const d=el('div','surface-site'),title=el('strong','',site.title),desc=el('span','',site.completed?`TERMINADA · ${site.outcome==='success'?'Hallazgo':'Retirada'}`:`Dificultad ${site.difficulty}/6 · Potencial ${site.reward} datos`),button=el('button','',site.completed?'EXPLORADO':surfaceSelection===site.id?'ENCLAVE SELECCIONADO':'SELECCIONAR ENCLAVE');
- button.disabled=!p.scanned||!canLand||site.completed||s.gameOver||!!s.pending;button.setAttribute('aria-pressed',String(surfaceSelection===site.id));button.addEventListener('click',()=>{surfaceSelection=site.id;renderSurface(p);$('surfaceRoutes').querySelector('button[aria-pressed="true"]')?.focus();});d.append(title,desc,button);holder.append(d);}
+ button.disabled=!p.scanned||!canEVA||site.completed||s.gameOver||!!s.pending;button.setAttribute('aria-pressed',String(surfaceSelection===site.id));button.addEventListener('click',()=>{surfaceSelection=site.id;renderSurface(p);($('surfaceRoutes').querySelector('button[aria-pressed="true"]')||$('fieldStart')).focus();});d.append(title,desc,button);holder.append(d);}
  const chosen=p.sites.find(site=>site.id===surfaceSelection),brief=chosen&&p.scanned&&canLand?surfaceBrief(s,chosen.id,surfaceRoute):null;
+ const teamForEVA=[t1.value,t2.value];$('fieldStart').disabled=!fieldReady(s,surfaceSelection,teamForEVA);const fieldId=fieldMapId(s,surfaceSelection);$('fieldBrief').textContent=p.scanned&&surfaceSelection!==null&&fieldId?FIELD_MAPS[fieldId].name+' · '+FIELD_MAPS[fieldId].description:'Escanea y selecciona un enclave para desplegar el equipo.';
  const map=$('surfaceRoutes');map.replaceChildren();map.dataset.biome=canLand?p.biome:'orbital';$('surfacePlan').hidden=!brief;
  if(!brief){$('expOdds').textContent='Selecciona un lugar disponible para la expedición.';$('surfaceDeploy').disabled=true;return;}
  const origin=el('div','tactical-origin','◉ ZONA DE ATERRIZAJE'),branches=el('div','tactical-branches'),dest=el('div','tactical-destination','◇ '+chosen.title);map.append(origin,branches,dest);
@@ -443,6 +706,46 @@ function renderSurface(p){
 }
 for(const id of ['expCrew1','expCrew2','expApproach'])$(id).addEventListener('change',()=>renderSurface(current(s)));
 $('surfaceDeploy').addEventListener('click',()=>run('expedition',{site:surfaceSelection,team:[$('expCrew1').value,$('expCrew2').value],approach:$('expApproach').value,route:surfaceRoute}));
+$('fieldStart').addEventListener('click',()=>{run('fieldStart',{site:surfaceSelection,team:[$('expCrew1').value,$('expCrew2').value]});if(s.field)$('fieldCanvas').focus();});
+function fieldAction(type,payload){
+ if(!s.field)return;const out=act(s,type,payload);
+ if(!out.ok){$('fieldMessage').textContent=out.error;return;}
+ s=out.state;save();if(s.field){renderField();return;}sound(s.gameOver?'danger':'confirm');render();$('fieldStart').focus();const report=s.expeditionHistory[0];setBanner(s.gameOver?'MISIÓN TERMINADA · Consulta la bitácora.':report?.success?'Equipo recuperado con el objetivo. Consulta la bitácora.':'Expedición terminada sin objetivo principal. Consulta la bitácora.');
+}
+const FIELD_LABELS={K:'Tarjeta de acceso',O:'Objetivo científico',C:'Repuestos',M:'Kit médico (usado)',L:'Registro científico'};
+function renderField(){
+ const f=s.field,section=$('fieldActive');section.hidden=!f;document.body.classList.toggle('eva-active',!!f);
+ document.querySelectorAll('.station-tab').forEach(b=>{b.disabled=!!f&&b.dataset.station!=='surface';});
+ if(!f)return;
+ const map=FIELD_MAPS[f.map],canvas=$('fieldCanvas'),ctx=canvas.getContext('2d');$('fieldTitle').textContent=map.name;$('fieldSuit').textContent=f.health+'%';$('fieldAir').textContent=f.oxygen+'%';$('fieldSteps').textContent=String(f.steps);
+ $('fieldMessage').textContent=f.message;$('fieldInventory').textContent=f.items.length?f.items.map(k=>FIELD_LABELS[k]).join(' · '):'Sin objetos recuperados';
+ $('fieldObjective').textContent=f.items.includes('O')?'REGRESA A LA ESCLUSA':f.items.includes('K')?'RECUPERA EL OBJETIVO':'BUSCA LA TARJETA DE ACCESO';
+ $('fieldPosition').textContent='Columna '+(f.x+1)+', fila '+(f.y+1)+' · '+({'#':'Muro',S:'Esclusa',D:'Mamparo',O:'Objetivo',K:'Tarjeta',C:'Repuestos',L:'Registro',M:'Kit médico','~':'Peligro',P:'Patrulla'}[fieldTile(map,f.x,f.y)]||'Pasillo');
+ if(!ctx)return;
+ const T=32,W=17*T,H=11*T;canvas.width=W;canvas.height=H;ctx.imageSmoothingEnabled=false;
+ const [floor,wall,edge,light,danger]=map.palette;
+ const rect=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h)};
+ for(let y=0;y<map.rows.length;y++)for(let x=0;x<map.rows[y].length;x++){
+ const t=fieldTile(map,x,y),px=x*T,py=y*T;
+ rect(px,py,T,T,floor);rect(px+1,py+1,T-2,T-2,(x+y)%2===0?floor:wall);rect(px+2,py+T-3,T-4,1,'#0005');
+ if(t==='#'){rect(px,py,T,T,wall);rect(px+2,py+2,T-4,5,edge);rect(px+2,py+9,T-4,T-12,'#101923');rect(px+3,py+T-7,T-6,3,edge);if((x*7+y*3)%5===0){rect(px+8,py+11,16,10,wall);rect(px+11,py+13,10,2,light);}continue;}
+ if(t==='~'){rect(px+2,py+2,T-4,T-4,danger);for(let i=0;i<3;i++)rect(px+4+i*8,py+5+(i%2)*8,4,17,light);}
+ if(t==='P'){rect(px+4,py+T/2,T-8,2,danger);rect(px+T/2,py+4,2,T-8,danger);}
+ if(t==='D'){rect(px+1,py+2,T-2,T-4,f.items.includes('K')?floor:edge);rect(px+4,py+5,5,T-10,light);rect(px+T-9,py+5,5,T-10,light);if(!f.items.includes('K'))rect(px+9,py+7,T-18,T-14,'#16252d');}
+ if(t==='S'){rect(px+3,py+3,T-6,T-6,'#184a49');rect(px+6,py+6,T-12,3,'#8cf4d5');rect(px+9,py+11,T-18,16,'#b0ded2');}
+ if(['K','O','C','M','L'].includes(t)&&!f.items.includes(t)){
+ const col={K:'#f3ce79',O:'#d7a1ff',C:'#dba36c',M:'#a4ecd7',L:'#86cffa'}[t];rect(px+7,py+8,18,16,'#081219');rect(px+9,py+10,14,12,col);rect(px+12,py+13,8,2,'#22313c');ctx.fillStyle='#06111b';ctx.font='bold 9px monospace';ctx.fillText(t,px+13,py+21);}
+ }
+ const patrol=fieldPatrol(map,f.steps);if(patrol){const px=patrol.x*T,py=patrol.y*T;rect(px+6,py+10,20,13,'#bc5758');rect(px+11,py+6,10,20,'#863f50');rect(px+10,py+12,12,3,'#ffbb9e');}
+ const px=f.x*T,py=f.y*T;rect(px+7,py+25,18,4,'#02070d');rect(px+9,py+17,5,9,'#b7cbd1');rect(px+18,py+17,5,9,'#b7cbd1');rect(px+7,py+11,18,9,'#e1e9d8');rect(px+11,py+4,10,11,'#d6e9e4');rect(px+12,py+7,8,5,'#245d73');rect(px+6,py+13,4,8,'#d6e9e4');rect(px+22,py+13,4,8,'#d6e9e4');
+ ctx.strokeStyle='#adffe3';ctx.lineWidth=1;ctx.strokeRect(px+1.5,py+1.5,T-3,T-3);
+ canvas.setAttribute('aria-label',map.name+' · '+$('fieldPosition').textContent);
+}
+document.querySelectorAll('[data-field-dir]').forEach(b=>b.addEventListener('click',()=>fieldAction('fieldMove',{direction:b.dataset.fieldDir})));
+$('fieldInteract').addEventListener('click',()=>fieldAction('fieldInteract'));
+$('fieldAbort').addEventListener('click',()=>{if(confirm('¿Evacuar? Perderás la carga recuperada y el enclave quedará cerrado.'))fieldAction('fieldAbort');});
+$('fieldCanvas').addEventListener('keydown',event=>{if(event.altKey||event.ctrlKey||event.metaKey)return;const key=event.key.toLowerCase(),dir={arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'}[key];if(dir){event.preventDefault();fieldAction('fieldMove',{direction:dir});}else if(key==='e'||key===' '){event.preventDefault();fieldAction('fieldInteract');}});
+
 function renderStories(){
  const holder=$('storyArcs');holder.replaceChildren();
  for(const arc of STORY_ARCS){const progress=s.narrative.arcs[arc.id],card=el('div','story-card');card.append(el('strong','',progress.stage?'◈ '+arc.title:'◇ SEÑAL SIN IDENTIFICAR'),el('span','',progress.stage===0?'Sin pistas':progress.stage===1?`Investigación · ${progress.clues}/3 pistas`:progress.stage===2?(progress.clues>=3?'Revelación completa · decisión disponible':`Investigación · ${progress.clues}/3 pistas`):progress.stage===3?'Consecuencias en curso':`Archivo cerrado · ${progress.resolution}`));holder.append(card);}
@@ -473,7 +776,7 @@ for(const id of ['scan','harvest','fuelRecovery','rest','end'])$(id).addEventLis
 $('new').addEventListener('click',()=>{if(!confirm('¿Iniciar una misión nueva? La partida actual se sustituirá. Puedes exportarla antes.'))return;const seed=prompt('Semilla del universo (mismo texto = mismos sectores):',`404-${Date.now().toString(36)}`);if(seed===null)return;const expanded=confirm('¿Explorar la nueva galaxia de 72 sistemas? Aceptar: Expanse. Cancelar: universo clásico de 24 sistemas.');s=initial(seed||'404-ODYSSEY',expanded?'expanse':'classic');selected=null;save();setBanner('Nueva expedición iniciada.');render();});
 $('export').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(s,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=`DEEP-SPACE-404-${s.seed.replace(/[^a-z0-9_-]/gi,'_')}.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setBanner('Copia de partida preparada.');});
 $('importTrigger').addEventListener('click',()=> $('import').click());
-$('import').addEventListener('change',async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;if(file.size>1024*1024){setBanner('Archivo demasiado grande (máximo 1 MB).');return;}try{const incoming=JSON.parse(await file.text()),restored=upgradeSave(incoming);if(!restored)throw Error('Formato o versión de partida no válido.');if(!confirm('¿Sustituir la partida actual por la importada? Exporta tu partida actual antes si deseas conservarla.'))return;s=restored;selected=null;save();render();setBanner('Partida importada correctamente.');}catch(err){setBanner(`Importación fallida: ${err.message}`);}});
+$('import').addEventListener('change',async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;if(file.size>1024*1024){setBanner('Archivo demasiado grande (máximo 1 MB).');return;}try{const incoming=JSON.parse(await file.text()),restored=upgradeSave(incoming);if(!restored)throw Error('Formato o versión de partida no válido.');if(!confirm('¿Sustituir la partida actual por la importada? Exporta tu partida actual antes si deseas conservarla.'))return;s=restored;selected=null;if(s.field)switchStation('surface');save();render();setBanner('Partida importada correctamente.');}catch(err){setBanner(`Importación fallida: ${err.message}`);}});
 $('eventDismiss').addEventListener('click',()=>{clearTimeout(eventTimer);$('missionEvent').hidden=true;});$('helpOpen').addEventListener('click',()=>{$('manual').showModal();});$('manualClose').addEventListener('click',()=>$('manual').close());$('guideAction').addEventListener('click',()=>spotlightTarget($('guideAction').dataset.target));document.querySelectorAll('.launch-go').forEach(button=>button.addEventListener('click',event=>{event.stopPropagation();spotlightTarget(button.dataset.target);}));document.querySelectorAll('.launch-card').forEach(card=>card.addEventListener('click',event=>{if(event.target.closest('button,select,input,a,label'))return;spotlightTarget(card.dataset.target);}));$('guideHide').addEventListener('click',()=>{$('missionGuide').hidden=true;});$('welcomeStart').addEventListener('click',()=>{if($('welcomeRemember').checked){try{localStorage.setItem(INTRO_KEY,'1');}catch{}}$('welcome').close();});$('welcomeManual').addEventListener('click',()=>{$('welcome').close();$('manual').showModal();});try{if(!localStorage.getItem(INTRO_KEY))$('welcome').showModal();}catch{};
 function setupBridgeFx(){const bridge=document.querySelector('.bridge-viewport');if(!bridge)return;const reset=()=>{bridge.style.setProperty('--spot-x','72%');bridge.style.setProperty('--spot-y','34%');bridge.style.setProperty('--tilt-x','0px');bridge.style.setProperty('--tilt-y','0px');};reset();bridge.addEventListener('pointermove',event=>{if(!prefs.motion){reset();return;}const rect=bridge.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width,y=(event.clientY-rect.top)/rect.height;bridge.style.setProperty('--spot-x',`${(x*100).toFixed(1)}%`);bridge.style.setProperty('--spot-y',`${(y*100).toFixed(1)}%`);bridge.style.setProperty('--tilt-x',`${((x-.5)*18).toFixed(1)}px`);bridge.style.setProperty('--tilt-y',`${((y-.5)*14).toFixed(1)}px`);});bridge.addEventListener('pointerleave',reset);}
 function setupObservers(){const reveal=[...document.querySelectorAll('.panel,.mission-guide,.launch-card,.bridge-viewport,.command-strip,.stat,.station-view')];reveal.forEach(node=>node.classList.add('reveal-item'));if('IntersectionObserver' in window){const revealObserver=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('is-revealed');revealObserver.unobserve(entry.target);}}, {threshold:.14});reveal.forEach(node=>revealObserver.observe(node));}else reveal.forEach(node=>node.classList.add('is-revealed'));}
