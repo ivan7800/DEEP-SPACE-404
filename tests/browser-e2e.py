@@ -80,8 +80,33 @@ with sync_playwright() as p:
         page.locator('#welcomeStart').click()
     assert page.locator('#fieldStealth').get_attribute('aria-pressed')=='true'
     assert page.locator('#fieldAir').inner_text()=='138/140'
+    # Cryo lift: access requires the actual terminal clue, then transitions preserve the save.
+    page.locator('#fieldCanvas').press('e')
+    assert 'Ascensor bloqueado' in page.locator('#fieldMessage').inner_text()
+    page.locator('#fieldCanvas').press('ArrowRight')
+    page.locator('#fieldCanvas').press('ArrowRight')
+    page.locator('#fieldCanvas').press('e')
+    page.locator('#fieldSurvival details summary').click()
+    assert 'Canal 3' in page.locator('#fieldLog').inner_text()
+    page.locator('#fieldChannel').select_option('3')
+    page.locator('#fieldDecode').click()
+    page.locator('#fieldCanvas').press('ArrowLeft')
+    page.locator('#fieldCanvas').press('ArrowLeft')
+    page.locator('#fieldCanvas').press('e')
+    assert 'cámara de muestras' in page.locator('#fieldTitle').inner_text()
+    page.reload(wait_until='networkidle')
+    if page.locator('#welcome').evaluate('(e)=>e.open'):
+        page.locator('#welcomeStart').click()
+    assert 'cámara de muestras' in page.locator('#fieldTitle').inner_text()
+    page.locator('#fieldCanvas').press('e')
+    assert page.locator('#fieldTitle').inner_text()=='Cripta de refrigeración'
+    page.locator('#audioToggle').click()
+    assert page.locator('#audioToggle').get_attribute('aria-pressed')=='true'
+    page.locator('#audioToggle').click()
+    assert page.locator('#audioToggle').get_attribute('aria-pressed')=='false'
+    before_pad=int(page.locator('#fieldSteps').inner_text())
     page.evaluate("""() => { const pad={connected:true,mapping:'standard',axes:[0,0],buttons:Array.from({length:17},()=>({pressed:false}))}; Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[pad]}); window.testPad=pad; pad.buttons[15].pressed=true; }""")
-    page.wait_for_function("Number(document.getElementById('fieldSteps').textContent)>=2")
+    page.wait_for_function("n => Number(document.getElementById('fieldSteps').textContent)>n",arg=before_pad)
     page.evaluate("window.testPad.buttons[15].pressed=false")
     page.locator('#fieldCanvas').press('f')
     assert 'blanco' in page.locator('#fieldMessage').inner_text()
