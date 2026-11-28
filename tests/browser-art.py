@@ -13,6 +13,7 @@ with sync_playwright() as p:
     page.goto('http://127.0.0.1:8000/',wait_until='networkidle')
     if page.locator('#welcome').evaluate('(e)=>e.open'): page.locator('#welcomeStart').click()
     signatures=set()
+    assert page.evaluate("async()=>{await navigator.serviceWorker.ready;return Boolean(await caches.match('./assets/sprites/black-horizon-atlas.png'));}")
     for name in MAPS:
         fixture=page.evaluate("""async name=>{
             const A=await import('/src/engine.mjs');const lower=name.endsWith('-lower'),id=name.replace('-lower','');
@@ -32,6 +33,7 @@ with sync_playwright() as p:
         }""",name)
         page.reload(wait_until='networkidle')
         assert page.locator('#fieldCanvas').is_visible(),name
+        page.wait_for_function("document.querySelector('#fieldCanvas').dataset.art==='atlas'")
         label=page.locator('#fieldArtLabel').inner_text()
         assert ('NIVEL INFERIOR' in label)==name.endswith('-lower'),(name,label)
         image=page.locator('#fieldCanvas').evaluate("c=>c.toDataURL()")
