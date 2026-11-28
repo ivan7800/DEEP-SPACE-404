@@ -1,6 +1,12 @@
-# DEEP SPACE 404 — AURORA v1.7.0 Hécate — Acabado RC
+# DEEP SPACE 404 — AURORA v1.7.1 Hécate — QA RC
 Simulador espacial local-first. 72 sistemas en Expanse o 24 en Clásico, cinco tripulantes, siete estaciones de mando y tres líneas narrativas. 
 [Jugar en GitHub Pages](https://ivan7800.github.io/DEEP-SPACE-404/).
+
+## Novedades v1.7.1
+- Auditoría de progresión y validación: acciones con parámetros incorrectos devuelven errores sin mutar la partida; se rechazan identificadores heredados de Object.prototype, índices inválidos, historiales y decisiones narrativas malformados. Validación total sin excepciones ante guardados dañados.
+- Descansar ya no devuelve a la vida a tripulantes fallecidos; no se pueden asignar ni dar apoyo a estos tripulantes. Entrada EVA bloqueada mientras hay un diálogo abierto.
+- Prueba reproducible de 200 campañas Hécate con diferentes semillas y decisiones, más un recorrido UI de los siete capítulos sin modificar el guardado. Se conserva el esquema 5.
+- Candidata RC: revisión humana de diversión, valoración artística, hardware físico y navegadores adicionales pendientes.
 
 ## Novedades v1.7.0
 - 75 piezas decorativas colocadas manualmente en muros de los doce escenarios y tres plantas inferiores: criocámaras, perforadoras, raíces, altares, servidores, enfermería y maquinaria. No modifican colisiones ni geometría.
