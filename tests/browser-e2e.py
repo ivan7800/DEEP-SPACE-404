@@ -108,12 +108,14 @@ with sync_playwright() as p:
     assert 'cámara de muestras' in page.locator('#fieldTitle').inner_text()
     page.locator('#fieldCanvas').press('e')
     assert page.locator('#fieldTitle').inner_text()=='Cripta de refrigeración'
+    page.locator('#bhSettings summary').click()
     page.locator('#audioToggle').click()
     assert page.locator('#audioToggle').get_attribute('aria-pressed')=='true'
     page.locator('#soundVolume').fill('35')
     assert page.locator('#soundLevel').inner_text()=='35%'
     page.locator('#audioToggle').click()
     assert page.locator('#audioToggle').get_attribute('aria-pressed')=='false'
+    page.locator('#bhSettings summary').click()
     before_pad=int(page.locator('#fieldSteps').inner_text())
     page.evaluate("""() => { const pad={connected:true,mapping:'standard',axes:[0,0],buttons:Array.from({length:17},()=>({pressed:false}))}; Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[pad]}); window.testPad=pad; pad.buttons[15].pressed=true; }""")
     page.wait_for_function("n => Number(document.getElementById('fieldSteps').textContent)>n",arg=before_pad)
