@@ -40,6 +40,8 @@ with sync_playwright() as p:
     page.locator('#fieldStart').click()
     assert page.locator('#fieldActive').is_visible()
     assert page.locator('#fieldCanvas').is_visible()
+    assert page.locator('#fieldArtLabel').inner_text()
+    assert page.locator('#fieldTeam').inner_text()
     assert page.locator('.station-tab[data-station="nav"]').is_disabled()
     page.locator('#fieldCanvas').press('ArrowLeft')
     assert 'bloqueado' in page.locator('#fieldMessage').inner_text()
@@ -155,7 +157,10 @@ with sync_playwright() as p:
     page.locator('#scan').click()
     station('bridge')
     assert page.locator('#campaignChoices button').first.is_enabled()
+    assert page.locator('#campaignDossier').is_visible()
+    assert 'Ada Voss' in page.locator('#campaignVoice').inner_text()
     page.locator('#campaignChoices button').first.click()
+    assert page.locator('#campaignArchive .hecate-record').count()==1
     assert 'Los que no regresaron' in page.locator('#campaignHeading').inner_text()
     page.locator('#campaignRoute').click()
     assert page.locator('#destinationSelect').input_value()=='11'
