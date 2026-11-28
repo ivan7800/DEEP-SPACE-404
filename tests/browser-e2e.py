@@ -49,6 +49,14 @@ with sync_playwright() as p:
         page.locator('#welcomeStart').click()
     assert page.locator('#fieldActive').is_visible()
     assert page.locator('#fieldSteps').inner_text()=='1'
+    page.set_viewport_size({'width':390,'height':844})
+    assert page.locator('#fieldCanvas').is_visible()
+    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2')
+    page.locator('[data-field-dir="up"]').click()
+    assert page.locator('#fieldSteps').inner_text()=='2'
+    page.locator('[data-field-dir="down"]').click()
+    assert page.locator('#fieldSteps').inner_text()=='3'
+    page.set_viewport_size({'width':1280,'height':800})
     for key in ["down","right","down","down","down","down","left","E","right","right","right","right","right","right","up","up","right","right","down","down","right","right","up","up","right","right","right","right","E","left","left","left","down","down","left","left","left","up","up","left","left","left","left","up","up","up","up","left","left","left","left","E"]:
         if key=='E':
             page.locator('#fieldCanvas').press('e')

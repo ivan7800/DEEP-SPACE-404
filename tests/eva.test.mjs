@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {initial,act,validateSave,upgradeSave,FIELD_MAPS,fieldPoint,fieldCanEnter,fieldTile,fieldMapId} from '../src/engine.mjs';
+import {initial,act,validateSave,upgradeSave,FIELD_MAPS,fieldPoint,fieldCanEnter,fieldTile,fieldMapId,fieldPatrol} from '../src/engine.mjs';
 const cases=[["Océano subglacial",0,"ice"],["Desierto cristalino",0,"desert"],["Mundo selvático",0,"forest"],["Luna volcánica",0,"lava"],["Planeta errante",0,"rogue"],["Ruinas orbitales",0,"station"],["Ruinas orbitales",1,"wreck"],["Gigante gaseoso",0,"gas"]];
 const team=['ada','sam'];
 function setup(biome,site=0){let s=initial('eva-test');s.sectors[0].scanned=true;s.sectors[0].biome=biome;const r=act(s,'fieldStart',{site,team});assert.ok(r.ok,r.error);assert.ok(validateSave(r.state));return r.state;}
@@ -13,3 +13,6 @@ test('tampered EVA saves rejected',()=>{for(const modify of [s=>s.field.x=-1,s=>
 test('suit depletion forces emergency extraction',()=>{let s=setup('Océano subglacial');s.field.oxygen=1;const r=act(s,'fieldMove',{direction:'right'});assert.ok(r.ok);assert.equal(r.state.field,undefined);assert.equal(r.state.sectors[0].sites[0].outcome,'failure');assert.ok(validateSave(r.state));});
 
 test('each objective chamber really requires its locked door and optional items are reachable',()=>{for(const mapId of Object.keys(FIELD_MAPS)){const map=FIELD_MAPS[mapId],start=fieldPoint(map,'S'),f={map:mapId,...start,items:[]};assert.throws(()=>route(map,f,fieldPoint(map,'O')),/unreachable/);f.items=['K'];for(const token of ['O','C','M','L'])assert.ok(route(map,f,fieldPoint(map,token)).length>0);}});
+
+test('optional cargo and logs only become ship resources at extraction',()=>{let s=setup('Desierto cristalino'),data=s.resources.data,parts=s.resources.parts;s=go(s,'C');s=go(s,'L');assert.equal(s.resources.parts,parts);assert.equal(s.resources.data,data);s=go(s,'S');assert.equal(s.resources.parts,parts+6);assert.equal(s.resources.data,data+5);assert.equal(s.sectors[0].sites[0].outcome,'failure');});
+test('environment and patrol damage are turn based and kit restores suit integrity',()=>{let s=setup('Océano subglacial');s.field.x=2;s.field.y=8;let r=act(s,'fieldMove',{direction:'right'});assert.ok(r.ok);assert.equal(r.state.field.oxygen,95);assert.equal(r.state.field.health,90);s=r.state;s.field.x=6;s.field.y=9;s.field.steps=0;r=act(s,'fieldMove',{direction:'right'});assert.ok(r.ok);assert.equal(r.state.field.health,66);assert.deepEqual(fieldPatrol(FIELD_MAPS.ice,1),{x:7,y:9});s=r.state;s.field.x=13;s.field.y=7;r=act(s,'fieldInteract');assert.ok(r.ok);assert.equal(r.state.field.health,100);assert.equal(act(r.state,'fieldInteract').ok,false);});

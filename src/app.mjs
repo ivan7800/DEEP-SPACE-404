@@ -72,7 +72,7 @@ $('fieldStart').addEventListener('click',()=>{run('fieldStart',{site:surfaceSele
 function fieldAction(type,payload){
  if(!s.field)return;const out=act(s,type,payload);
  if(!out.ok){$('fieldMessage').textContent=out.error;return;}
- s=out.state;save();if(s.field){renderField();return;}sound('confirm');render();$('fieldStart').focus();setBanner('Equipo recuperado. Consulta la bitácora para conocer el resultado.');
+ s=out.state;save();if(s.field){renderField();return;}sound(s.gameOver?'danger':'confirm');render();$('fieldStart').focus();const report=s.expeditionHistory[0];setBanner(s.gameOver?'MISIÓN TERMINADA · Consulta la bitácora.':report?.success?'Equipo recuperado con el objetivo. Consulta la bitácora.':'Expedición terminada sin objetivo principal. Consulta la bitácora.');
 }
 const FIELD_LABELS={K:'Tarjeta de acceso',O:'Objetivo científico',C:'Repuestos',M:'Kit médico (usado)',L:'Registro científico'};
 function renderField(){
