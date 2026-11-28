@@ -18,3 +18,7 @@
 - Viewport command deck: crew and log rail, central interactive cutaway, orders rail with existing action handlers.
 - Compact settings and flight briefing disclosures, native fullscreen where supported, numbered crew markers, responsive layout.
 - New browser layout and command checks; unchanged simulation and save schema.
+
+## 2.5.0 RC
+- AURORA unified open/closed hull artwork, armored plates, thermal vents, twin engines and decorative armament.
+- Existing hull integrity drives four visual wear bands; no combat or save changes.

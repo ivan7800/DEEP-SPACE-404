@@ -68,6 +68,26 @@ with sync_playwright() as p:
         assert image.evaluate('img=>img.naturalWidth===600')
         image.screenshot(path=str(OUT/('ending-'+outcome+'.png')))
         page.locator('#cinemaSkip').click()
+    # Separate valid visual fixtures for all hull-integrity bands; not a playthrough.
+    for integrity,band in [(100,'none'),(80,'light'),(50,'heavy'),(25,'critical')]:
+        page.evaluate("""async integrity=>{const A=await import('/src/engine.mjs'),s=A.initial('BH-hull','campaign');s.systems.hull=integrity;if(!A.validateSave(s))throw Error('invalid hull fixture');localStorage.setItem('deep-space-404-v1',JSON.stringify(s));const pref=JSON.parse(localStorage.getItem('deep-space-404-prefs-v1')||'{}');pref.station='bridge';pref.motion=false;localStorage.setItem('deep-space-404-prefs-v1',JSON.stringify(pref));}""",integrity)
+        page.reload(wait_until='networkidle')
+        overlay=page.locator('#bhHullDamage')
+        assert overlay.get_attribute('data-damage')==band
+        assert overlay.evaluate("(e)=>getComputedStyle(e).pointerEvents")=='none'
+        assert page.locator('.ship-cutaway').evaluate("async img=>{await img.decode();return img.naturalWidth===660&&img.naturalHeight===368}")
+        assert overlay.locator('.bh-wear-light').evaluate("(e)=>getComputedStyle(e).opacity")==('0' if band=='none' else '1')
+        assert overlay.locator('.bh-wear-heavy').evaluate("(e)=>getComputedStyle(e).opacity")==('1' if band in ['heavy','critical'] else '0')
+        assert overlay.locator('.bh-wear-critical').evaluate("(e)=>getComputedStyle(e).opacity")==('1' if band=='critical' else '0')
+        page.locator('.ship-plane').screenshot(path=str(OUT/('aurora-'+band+'.png')),animations='disabled')
+        page.locator('#tacticalRooms [data-room="engine"]').click()
+        assert page.locator('body').get_attribute('data-station')=='engineering'
+    assert page.evaluate("""async()=>{const img=new Image();img.src='./assets/ships/aurora-hull.svg';await img.decode();return img.naturalWidth===660&&img.naturalHeight===368&&!!(await caches.match('./assets/ships/aurora-hull.svg'));}""")
+    page.evaluate("""()=>{const img=document.createElement('img');img.id='qaHull';img.src='./assets/ships/aurora-hull.svg';img.style.cssText='position:fixed;inset:0;margin:auto;width:660px;height:368px;background:#080f18;z-index:999';document.body.append(img);}""")
+    page.locator('#qaHull').evaluate('(img)=>img.decode()')
+    page.locator('#qaHull').screenshot(path=str(OUT/'aurora-exterior.png'))
+    page.locator('#qaHull').evaluate('e=>e.remove()')
+    print('HULL ART PASS',json.dumps({'integrity_bands':4,'engine_room_clicks':4,'errors':errors}))
     assert not errors,errors
     print('VISUAL FIXTURES PASS',json.dumps({'decks':len(signatures),'portraits':5,'errors':errors}))
     browser.close()

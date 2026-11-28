@@ -9,3 +9,6 @@ Fifteen original 600×300 SVG compositions: seven chapter scenes, three prologue
 
 ## 2.4 command composition
 The bridge is a three-column viewport layout on desktop, with ship size constrained by its scene container, independently scrolling side rails, real crew portraits/health/stress and three latest log entries. Compact commands invoke the existing controls and mirror their disabled state. The original station panels, briefing, save/import/export, and campaign completion remain available. Numbered crew markers avoid long labels over room artwork. Mobile uses stacked content, not a miniature desktop canvas.
+
+## 2.5 Aurora industrial art
+Original SVG material pass on the cutaway and exterior with matching silhouettes, armor gradients, edge wear, grilles, markings, decorative weapon mounts and twin nacelles. Cutaway room and corridor coordinates remain unchanged. Hull damage is a non-interactive overlay linked to integrity thresholds (90, 65, 35), not localized hit simulation. Visual fixtures separately verify all four bands and existing room navigation.
