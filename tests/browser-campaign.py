@@ -26,11 +26,14 @@ with sync_playwright() as p:
     page.locator('#campaignNew').click()
     snap('01-prologo')
     page.locator('#cinemaSkip').click()
+    snap('02-black-horizon-deck')
+    assert page.locator('#tacticalRooms button').count()==10
     s=state()
     assert s['campaign']['chapter']==0
     steps=0
     seen_chapters=set()
     boss_screens=set()
+    map_shot=False
     targets=[0,11,35,45,55,61,71]
     kinds=['scan','battle','eva','scan','battle','scan','battle']
     def read_layout():
@@ -118,6 +121,9 @@ with sync_playwright() as p:
         else:
             station('nav')
             page.locator('#destinationSelect').select_option(str(targets[ch]))
+            if not map_shot:
+                snap('03-black-horizon-atlas')
+                map_shot=True
             if page.locator('#nextHop').is_disabled():
                 station('orbital')
                 assert page.locator('#fuelRecovery').is_enabled(),'no fuel recovery'
