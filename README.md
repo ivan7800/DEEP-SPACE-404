@@ -5,7 +5,7 @@ Simulador espacial local-first. 72 sistemas en Expanse o 24 en Clásico, cinco t
 ## Novedades v1.5.0
 - Campaña Hécate independiente, accesible desde el puente; siete capítulos con destinos fijos, decisiones, cinco finales y secretos de los cinco tripulantes.
 - Tres contactos orbitales con patrones de intención, escudos, láser, pulso iónico, misiles, reparación y retirada. Combate por turnos, no simulación en tiempo real.
-- Tres facciones con reputación, siete puertos de comercio y tres intercambios por puerto. Logística específica de campaña: balizas por primer escaneo y relevo al cerrar capítulos.
+- Tres facciones con reputación, siete puertos de comercio y tres intercambios por puerto. Logística específica de campaña: balizas por primer escaneo (+3 FTL, +2 oxígeno, +1 ración, +1 repuesto) y relevo al cerrar capítulos (+20 FTL, +14 oxígeno, +8 raciones, restauración parcial).
 - La campaña exige los siete capítulos antes del desenlace. Clásico y Expanse conservan el objetivo anterior; partidas existentes sin campaña se conservan.
 - RC incremental: no incluye varios pisos conectados, animación continua, banda sonora compuesta ni validación humana completa.
 
