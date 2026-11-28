@@ -396,9 +396,121 @@ const FIELD_MAPS={
    "#M.......PPP....#",
    "#################"
   ]
+ },
+ "cryo": {
+  "name": "Cripta de refrigeración",
+  "description": "Cámaras criogénicas y laboratorio en cuarentena.",
+  "palette": [
+   "#142c3e",
+   "#25475b",
+   "#558598",
+   "#a5d9e9",
+   "#1c697e"
+  ],
+  "rows": [
+   "#################",
+   "#S..L......#.#O##",
+   "#.########.#.#D.#",
+   "#....K...#.#....#",
+   "####.###.#.####.#",
+   "#A...#...#...C..#",
+   "#.####.#####.##.#",
+   "#...M..#...#....#",
+   "#.###..#.#.~~~..#",
+   "#H.......#..PPP.#",
+   "#################"
+  ]
+ },
+ "refinery": {
+  "name": "Refinería de la noche",
+  "description": "Tuberías de presión y depósitos sellados.",
+  "palette": [
+   "#30232b",
+   "#55333b",
+   "#82605b",
+   "#e9b079",
+   "#b84d38"
+  ],
+  "rows": [
+   "#################",
+   "#S....#L.....#O##",
+   "#.##..#.####.#D.#",
+   "#..#..#.#..#....#",
+   "#..#....#..###..#",
+   "#K.######....#..#",
+   "#...C....###.#..#",
+   "#.###.##...#....#",
+   "#A....#M...~~~..#",
+   "#H..........PPP.#",
+   "#################"
+  ]
+ },
+ "ossuary": {
+  "name": "Osario de los ecos",
+  "description": "Archivo mineral y cámara ritual.",
+  "palette": [
+   "#202338",
+   "#383e53",
+   "#67718b",
+   "#b8bde2",
+   "#604b83"
+  ],
+  "rows": [
+   "#################",
+   "#S..#......L...##",
+   "#.#.#.########..#",
+   "#.#...#....C.#..#",
+   "#.#####.####.#..#",
+   "#K....#....#.#..#",
+   "#.###.####.#.####",
+   "#A..#M.....#..DO#",
+   "#.#.####.###.####",
+   "#H....~~~...PPP.#",
+   "#################"
+  ]
+ },
+ "relay": {
+  "name": "Relé de las voces futuras",
+  "description": "Antena de emergencia y servidores imposibles.",
+  "palette": [
+   "#282c44",
+   "#424866",
+   "#747da4",
+   "#c9c3e9",
+   "#725eaa"
+  ],
+  "rows": [
+   "#################",
+   "#S......#....#O##",
+   "#.#####.#.##.#D.#",
+   "#...L.#.#..#....#",
+   "###.#.#.##.###..#",
+   "#K..#.#......C..#",
+   "#.###.######.##.#",
+   "#A..#....M.#....#",
+   "#.#.####.#.~~~..#",
+   "#H.......#..PPP.#",
+   "#################"
+  ]
  }
 };
 const FIELD_DIRECTIONS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+const HORROR_MAPS={"ice":{"name":"Estación bajo el hielo","description":"Una fractura conecta la esclusa con un laboratorio sepultado.","palette":["#142c3e","#25475b","#558598","#a5d9e9","#1c697e"],"rows":["#################","#SA...#....L....#","#.##..#.######..#","#..#..#.....C#..#","##.#..#####..####","#..#......#..D.O#","#..####.#.#..####","#K......#....M..#","#..~~~..#####...#","#H....PPP.......#","#################"]},"desert":{"name":"Complejo de sílice","description":"Ruinas mineras rodeadas por dunas abrasivas y un santuario clausurado.","palette":["#30271e","#554537","#8d6a48","#d9bd80","#955b36"],"rows":["#################","#SA..#.......#O##","#.##.#.#####.#D.#","#....#....L#....#","####.####..###..#","#....C..#.......#","#.#####.#####.###","#K...H#.....#...#","#..~~~..###.PPP.#","#.....M.........#","#################"]},"forest":{"name":"Invernadero de los ausentes","description":"Raíces y túneles de mantenimiento rodean una muestra imposible.","palette":["#142f27","#25483a","#58765a","#a0ce8b","#467748"],"rows":["#################","#SA.L....#...#O##","###.###..#..##D.#","#...#....#..#...#","#.#.#.##.#..#...#","#.#.#....#..#...#","#.#.####.#..#C..#","#K#......#..##..#","#...~~~.....PPP.#","#H....M.........#","#################"]},"lava":{"name":"Fundición de ceniza","description":"Galerías de extracción junto a una cámara térmica inestable.","palette":["#30232b","#55333b","#82605b","#e9b079","#b84d38"],"rows":["#################","#SA.....#....#O.#","#.####..#.#####D#","#....#..#...C...#","####.#..####.####","#L...#..........#","#.######.###.##.#","#K......H#...#M.#","#..~~~...#.PPP..#","#...............#","#################"]},"rogue":{"name":"Santuario sin estrella","description":"Pasillos excavados en roca negra. La baliza se activa sin energía.","palette":["#202338","#383e53","#67718b","#b8bde2","#604b83"],"rows":["#################","#SA..#.....#..#O#","#.##.#.###.#.##D#","#....#.#L#.#....#","##.###.#.#.####.#","#K.....#.#......#","#.######.####.#.#","#....C.H.....#..#","#.~~~.#####..PPP#","#.....M.........#","#################"]},"station":{"name":"Estación orbital abandonada","description":"Esclusas, enfermería, sala de servidores y puente de comunicaciones.","palette":["#192b34","#354754","#667c87","#a4d5ce","#3e7882"],"rows":["#################","#SA...#..L......#","#.##..#..####...#","#.....#.....#...#","###.#######.#.###","#K..#C......#...#","#.#.#.#######.#D#","#H#...........#O#","#.####.~~~.##.###","#M.....PPP......#","#################"]},"wreck":{"name":"Pecio de la flota perdida","description":"Un carguero sin tripulación, con mamparos dañados y una bodega sellada.","palette":["#282733","#3c4050","#777687","#e2c89e","#8f634b"],"rows":["#################","#SA...#.....#..##","#.###.#.###.#.#O#","#...#...#L#...#D#","###.#####.#####.#","#K....C.........#","#.#######.####..#","#......H#....#..#","#..~~~..#.PPP#..#","#M..............#","#################"]},"gas":{"name":"Plataforma de investigación atmosférica","description":"Una plataforma suspendida sobre las capas altas del gigante gaseoso.","palette":["#282c44","#424866","#747da4","#c9c3e9","#725eaa"],"rows":["#################","#SA..#......L...#","#.##.#.######...#","#....#......#...#","####.#####..###.#","#K..C....#......#","#.#####..#.####D#","#....H#....#..#O#","#.~~~.####.#.####","#M.......PPP....#","#################"]},"cryo":{"name":"Cripta de refrigeración","description":"Cámaras criogénicas y laboratorio en cuarentena.","palette":["#142c3e","#25475b","#558598","#a5d9e9","#1c697e"],"rows":["#################","#S..L......#.#O##","#.########.#.#D.#","#....K...#.#....#","####.###.#.####.#","#A...#...#...C..#","#.####.#####.##.#","#...M..#...#....#","#.###..#.#.~~~..#","#H.......#..PPP.#","#################"]},"refinery":{"name":"Refinería de la noche","description":"Tuberías de presión y depósitos sellados.","palette":["#30232b","#55333b","#82605b","#e9b079","#b84d38"],"rows":["#################","#S....#L.....#O##","#.##..#.####.#D.#","#..#..#.#..#....#","#..#....#..###..#","#K.######....#..#","#...C....###.#..#","#.###.##...#....#","#A....#M...~~~..#","#H..........PPP.#","#################"]},"ossuary":{"name":"Osario de los ecos","description":"Archivo mineral y cámara ritual.","palette":["#202338","#383e53","#67718b","#b8bde2","#604b83"],"rows":["#################","#S..#......L...##","#.#.#.########..#","#.#...#....C.#..#","#.#####.####.#..#","#K....#....#.#..#","#.###.####.#.####","#A..#M.....#..DO#","#.#.####.###.####","#H....~~~...PPP.#","#################"]},"relay":{"name":"Relé de las voces futuras","description":"Antena de emergencia y servidores imposibles.","palette":["#282c44","#424866","#747da4","#c9c3e9","#725eaa"],"rows":["#################","#S......#....#O##","#.#####.#.##.#D.#","#...L.#.#..#....#","###.#.#.##.###..#","#K..#.#......C..#","#.###.######.##.#","#A..#....M.#....#","#.#.####.#.~~~..#","#H.......#..PPP.#","#################"]}};
+const FIELD_THREATS={"ice":{"type":"drone","name":"Centinela criogénico","code":2,"log":"El hielo responde en canal 2. Fecha de mañana.","damage":16},"desert":{"type":"drone","name":"Sonda de extracción","code":1,"log":"Canal 1. Nadie volvió de la cámara.","damage":16},"forest":{"type":"stalker","name":"Raíz ambulante","code":3,"log":"Frecuencia 3. La muestra conoce nuestros nombres.","damage":18},"lava":{"type":"drone","name":"Autómata térmico","code":2,"log":"Canal 2. Todas las siluetas parecen humanas.","damage":16},"rogue":{"type":"echo","name":"Sombra de Erebus","code":1,"log":"Canal 1. Una llamada de AURORA de hace 87 años.","damage":20},"station":{"type":"drone","name":"Unidad de cuarentena","code":3,"log":"Canal 3. No abras las puertas tras el silencio.","damage":16},"wreck":{"type":"stalker","name":"El pasajero","code":2,"log":"Canal 2. El manifiesto contiene a nuestra tripulación.","damage":18},"gas":{"type":"echo","name":"Eco atmosférico","code":1,"log":"Canal 1. El ruido responde antes de preguntar.","damage":20},"cryo":{"type":"stalker","name":"Paciente cero","code":3,"log":"Canal 3. La cámara vacía tiene pulso.","damage":18},"refinery":{"type":"drone","name":"Vigilante de presión","code":1,"log":"Canal 1. Las tuberías hablan sin aire.","damage":16},"ossuary":{"type":"echo","name":"El archivista","code":2,"log":"Canal 2. Los huesos llevan la fecha de la misión.","damage":20},"relay":{"type":"echo","name":"La transmisión","code":3,"log":"Canal 3. No respondas a tu propia voz.","damage":20}};
+function fieldLayout(f){return f.horror?HORROR_MAPS[f.map]:FIELD_MAPS[f.map];}
+function fieldHorrorMap(s,site){const id=fieldMapId(s,site);return site===1?({ice:'cryo',desert:'refinery',lava:'refinery',forest:'ossuary',rogue:'ossuary',gas:'relay'}[id]||id):id;}
+const fieldDist=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
+function fieldLine(f,a,b){if(a.x!==b.x&&a.y!==b.y)return false;let x=a.x,y=a.y;const dx=Math.sign(b.x-x),dy=Math.sign(b.y-y);while(x!==b.x||y!==b.y){x+=dx;y+=dy;if(!fieldCanEnter(f,x,y))return false;}return true;}
+function enemyWalk(f,target){const z=f.horror.enemy,m=fieldLayout(f),q=[[z.x,z.y,null]],seen=new Set([z.x+','+z.y]);while(q.length){const [x,y,first]=q.shift();if(x===target.x&&y===target.y)return first;for(const [dx,dy] of Object.values(FIELD_DIRECTIONS)){const a=x+dx,b=y+dy,k=a+','+b;if(!seen.has(k)&&!['#','D','S','O','~'].includes(fieldTile(m,a,b))){seen.add(k);q.push([a,b,first||{x:a,y:b}]);}}}return null;}
+function fieldEnemyPosition(f){return f.horror?(f.horror.enemy.hp>0?f.horror.enemy:null):fieldPatrol(fieldLayout(f),f.steps);}
+function fieldReveal(f){const seen=new Set(f.horror.seen);for(let y=0;y<11;y++)for(let x=0;x<17;x++)if(Math.abs(x-f.x)+Math.abs(y-f.y)<=4)seen.add(y*17+x);f.horror.seen=[...seen].sort((a,b)=>a-b);}
+function initHorror(f){f.oxygen=140;f.horror={ammo:5,stealth:false,decoded:false,seen:[],enemy:{...fieldPatrol(HORROR_MAPS[f.map],0),hp:2,alert:0,stun:0},lastLog:''};fieldReveal(f);}
+function horrorTurn(f){const h=f.horror,z=h.enemy,m=fieldLayout(f),t=FIELD_THREATS[f.map];fieldReveal(f);if(z.hp===0)return;if(z.stun>0){z.stun--;return;}const d=fieldDist(f,z),safe=['S','O','D'].includes(fieldTile(m,f.x,f.y));
+ if(!safe&&(d<=1||!h.stealth&&(t.type==='drone'?d<=4&&fieldLine(f,z,f):t.type==='stalker'?d<=5:d<=3)))z.alert=3;else z.alert=Math.max(0,z.alert-1);
+ if(!safe&&d<=1&&z.alert){f.health=Math.max(0,f.health-t.damage);f.message=t.name+' impacta contra el traje.';return;}
+ const target=z.alert&&!safe?f:fieldPatrol(m,f.steps);if(target&&(t.type!=='echo'||f.steps%2===0||!z.alert)){const next=enemyWalk(f,target);if(next)Object.assign(z,next);}
+}
+function validHorror(f){const h=f.horror,z=h?.enemy,m=fieldLayout(f),i=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;return !!h&&i(h.ammo,0,5)&&typeof h.stealth==='boolean'&&typeof h.decoded==='boolean'&&(!h.decoded||f.items.includes('L'))&&(!f.items.includes('H')||h.decoded)&&Array.isArray(h.seen)&&h.seen.length<=187&&new Set(h.seen).size===h.seen.length&&h.seen.every(v=>i(v,0,186))&&typeof h.lastLog==='string'&&h.lastLog.length<=220&&z&&i(z.x,1,15)&&i(z.y,1,9)&&i(z.hp,0,2)&&i(z.alert,0,3)&&i(z.stun,0,2)&&!['#','D','S','O','~'].includes(fieldTile(m,z.x,z.y));}
 function fieldMapId(s,site){
  const p=current(s);if(p.biome==='Ruinas orbitales')return site===0?'station':'wreck';
  if(p.biome==='Gigante gaseoso')return 'gas';
@@ -407,7 +519,7 @@ function fieldMapId(s,site){
 function fieldTile(map,x,y){return map?.rows[y]?.[x]||'#';}
 function fieldPoint(map,token){for(let y=0;y<map.rows.length;y++){const x=map.rows[y].indexOf(token);if(x>=0)return {x,y};}return null;}
 function fieldPatrol(map,step){const path=[];map.rows.forEach((row,y)=>[...row].forEach((v,x)=>{if(v==='P')path.push({x,y});}));if(path.length<2)return path[0]||null;const period=(path.length-1)*2,idx=step%period;return path[idx<path.length?idx:period-idx];}
-function fieldCanEnter(f,x,y){const tile=fieldTile(FIELD_MAPS[f.map],x,y);return tile!=='#'&&(tile!=='D'||f.items.includes('K'));}
+function fieldCanEnter(f,x,y){const tile=fieldTile(fieldLayout(f),x,y);return tile!=='#'&&(tile!=='D'||f.items.includes('K'));}
 function fieldReady(s,site,team){
  const p=current(s);if(s.gameOver||s.pending||s.field||!p.scanned||!Number.isInteger(site)||!p.sites[site]||p.sites[site].completed||!fieldMapId(s,site))return false;
  return Array.isArray(team)&&team.length===2&&new Set(team).size===2&&team.every(id=>s.crew.some(c=>c.id===id&&c.health>=20))&&s.resources.oxygen>=12&&s.resources.food>=8;
@@ -415,7 +527,7 @@ function fieldReady(s,site,team){
 function fieldFinish(s,returned,reason){
  const f=s.field,p=current(s),site=p.sites[f.site],success=returned&&f.items.includes('O');
  site.completed=true;site.outcome=success?'success':'failure';
- if(returned){const data=(success?site.reward:0)+(f.items.includes('L')?5:0),parts=f.items.includes('C')?6:0;charge(s,{data,parts});if(data||parts)note(s,`RECUPERACIÓN EVA: +${data} datos, +${parts} repuestos.`,'success');}
+ if(returned){const data=(success?site.reward:0)+(f.items.includes('L')?5:0)+(f.items.includes('H')?8:0),parts=f.items.includes('C')?6:0;charge(s,{data,parts});if(data||parts)note(s,`RECUPERACIÓN EVA: +${data} datos, +${parts} repuestos.`,'success');}
  const damage=returned?Math.ceil((100-f.health)/5):Math.max(18,Math.ceil((100-f.health)/4));
  for(const id of f.team)personal(s,id,{health:-damage,fatigue:15,stress:success?4:14,morale:success?7:-6});
  s.expeditionHistory.unshift({day:s.day,sector:s.location,site:site.title,team:[...f.team],approach:'cautious',success});s.expeditionHistory=s.expeditionHistory.slice(0,60);
@@ -424,47 +536,52 @@ function fieldFinish(s,returned,reason){
  delete s.field;ticking(s,1);
 }
 function fieldAdvance(s,cost){
- const f=s.field,map=FIELD_MAPS[f.map];f.steps++;f.oxygen=Math.max(0,f.oxygen-cost);
- const patrol=fieldPatrol(map,f.steps);if(patrol&&patrol.x===f.x&&patrol.y===f.y){f.health=Math.max(0,f.health-24);f.message='Contacto con guardián: traje dañado. Evita su ruta de patrulla.';}
+ const f=s.field,map=fieldLayout(f);f.steps++;f.oxygen=Math.max(0,f.oxygen-cost);
+ if(f.horror)horrorTurn(f);const patrol=f.horror?null:fieldPatrol(map,f.steps);if(patrol&&patrol.x===f.x&&patrol.y===f.y){f.health=Math.max(0,f.health-24);f.message='Contacto con guardián: traje dañado. Evita su ruta de patrulla.';}
  if(f.oxygen===0||f.health===0)fieldFinish(s,false,'Extracción de emergencia; carga perdida');
 }
 function validateField(s){
  if(s.field===undefined)return true;const f=s.field;if(!f||typeof f!=='object'||Array.isArray(f)||s.gameOver||s.pending)return false;
  const p=current(s),map=Object.hasOwn(FIELD_MAPS,f.map)?FIELD_MAPS[f.map]:null;
- if(!map||!p.scanned||f.sector!==s.location||!Number.isInteger(f.site)||!p.sites[f.site]||p.sites[f.site].completed||fieldMapId(s,f.site)!==f.map)return false;
+ if(!map||!p.scanned||f.sector!==s.location||!Number.isInteger(f.site)||!p.sites[f.site]||p.sites[f.site].completed||(f.horror?fieldHorrorMap(s,f.site):fieldMapId(s,f.site))!==f.map)return false;
  if(!Array.isArray(f.team)||f.team.length!==2||new Set(f.team).size!==2||!f.team.every(id=>s.crew.some(c=>c.id===id&&c.health>=20)))return false;
- if(!Number.isInteger(f.x)||!Number.isInteger(f.y)||!Array.isArray(f.items)||f.items.length>5||new Set(f.items).size!==f.items.length||!f.items.every(k=>['K','O','C','M','L'].includes(k))||!fieldCanEnter(f,f.x,f.y))return false;
- return Number.isInteger(f.oxygen)&&f.oxygen>0&&f.oxygen<=100&&Number.isInteger(f.health)&&f.health>0&&f.health<=100&&Number.isInteger(f.steps)&&f.steps>=0&&f.steps<=100&&typeof f.message==='string'&&f.message.length<=220&&(!f.items.includes('O')||f.items.includes('K'));
+ if(!Number.isInteger(f.x)||!Number.isInteger(f.y)||!Array.isArray(f.items)||f.items.length>(f.horror?7:5)||new Set(f.items).size!==f.items.length||!f.items.every(k=>(f.horror?['K','O','C','M','L','A','H']:['K','O','C','M','L']).includes(k))||!fieldCanEnter(f,f.x,f.y))return false;
+ return (f.horror===undefined||validHorror(f))&&Number.isInteger(f.oxygen)&&f.oxygen>0&&f.oxygen<=(f.horror?140:100)&&Number.isInteger(f.health)&&f.health>0&&f.health<=100&&Number.isInteger(f.steps)&&f.steps>=0&&f.steps<=(f.horror?170:100)&&typeof f.message==='string'&&f.message.length<=220&&(!f.items.includes('O')||f.items.includes('K'));
 }
 
 function act(state,type,payload={}){
 if(state.gameOver)return fail('La expedición ha terminado. Inicia una nueva misión.');
 if(state.pending && type!=='resolve')return fail('Hay una decisión de mando pendiente.');
-if(state.field&&!['fieldMove','fieldInteract','fieldAbort'].includes(type))return fail('El equipo está fuera de AURORA. Regresa o evacúa antes de continuar.');
-if(!state.field&&['fieldMove','fieldInteract','fieldAbort'].includes(type))return fail('No hay expedición EVA activa.');
+if(state.field&&!['fieldMove','fieldInteract','fieldAbort','fieldStealth','fieldPulse','fieldDecode','fieldWait'].includes(type))return fail('El equipo está fuera de AURORA. Regresa o evacúa antes de continuar.');
+if(!state.field&&['fieldMove','fieldInteract','fieldAbort','fieldStealth','fieldPulse','fieldDecode','fieldWait'].includes(type))return fail('No hay expedición EVA activa.');
 const s=copy(state);let p=current(s);
 switch(type){
 case 'fieldStart':{
  if(!fieldReady(s,payload.site,payload.team))return fail('Escanea el sector, elige un enclave pendiente y dos especialistas sanos. Requiere 12 oxígeno y 8 raciones.');
- const mapId=fieldMapId(s,payload.site),start=fieldPoint(FIELD_MAPS[mapId],'S');
+ if(payload.mode!==undefined&&!['classic','horror'].includes(payload.mode))return fail('Modo EVA desconocido.');const horror=payload.mode==='horror',mapId=horror?fieldHorrorMap(s,payload.site):fieldMapId(s,payload.site),start=fieldPoint(horror?HORROR_MAPS[mapId]:FIELD_MAPS[mapId],'S');
  charge(s,{oxygen:-12,food:-8});s.field={map:mapId,sector:s.location,site:payload.site,team:[...payload.team],x:start.x,y:start.y,oxygen:100,health:100,steps:0,items:[],message:'Esclusa abierta. Busca la tarjeta, abre la cámara, recupera el objetivo y vuelve.'};
- note(s,'EVA iniciada: '+FIELD_MAPS[mapId].name,'signal');break;
+ if(horror)initHorror(s.field);note(s,'EVA iniciada: '+FIELD_MAPS[mapId].name,'signal');break;
 }
+case 'fieldStealth':{const f=s.field;if(!f.horror)return fail('Disponible en survival EVA.');f.horror.stealth=!f.horror.stealth;f.message=f.horror.stealth?'Sigilo activo: menos detección, más consumo de oxígeno.':'Marcha normal.';break;}
+case 'fieldWait':{if(!s.field.horror)return fail('Disponible en survival EVA.');s.field.message='Esperando un turno.';fieldAdvance(s,1);break;}
+case 'fieldPulse':{const f=s.field,h=f.horror;if(!h)return fail('Disponible en survival EVA.');const z=h.enemy;if(z.hp===0||fieldDist(f,z)>4||!fieldLine(f,f,z))return fail('Sin blanco visible en línea recta a cuatro casillas.');if(h.ammo<=0)return fail('Sin cargas de pulso.');h.ammo--;z.hp--;z.stun=2;f.message=z.hp===0?'Amenaza neutralizada.':'Pulso: amenaza aturdida.';fieldAdvance(s,1);break;}
+case 'fieldDecode':{const f=s.field,h=f.horror;if(!h||!f.items.includes('L')||h.decoded)return fail('Lee primero el registro científico.');if(![1,2,3].includes(payload.channel))return fail('Frecuencia inválida.');if(payload.channel===FIELD_THREATS[f.map].code){h.decoded=true;f.message='Frecuencia correcta: depósito secreto revelado.';}else f.message='Frecuencia incorrecta: pérdida de oxígeno.';fieldAdvance(s,h.decoded?1:4);break;}
 case 'fieldMove':{
- const f=s.field,map=FIELD_MAPS[f.map],dir=Object.hasOwn(FIELD_DIRECTIONS,payload.direction)?FIELD_DIRECTIONS[payload.direction]:null;if(!dir)return fail('Dirección inválida.');
+ const f=s.field,map=fieldLayout(f),dir=Object.hasOwn(FIELD_DIRECTIONS,payload.direction)?FIELD_DIRECTIONS[payload.direction]:null;if(!dir)return fail('Dirección inválida.');
  const x=f.x+dir[0],y=f.y+dir[1],tile=fieldTile(map,x,y);
  if(!fieldCanEnter(f,x,y))return fail(tile==='D'?'Mamparo sellado: encuentra la tarjeta.':'Paso bloqueado.');
- f.x=x;f.y=y;f.message=tile==='~'?'Zona peligrosa: pérdida de oxígeno y daño al traje.':tile==='S'?'Esclusa de retorno. Interactúa para finalizar.':['K','O','C','M','L'].includes(tile)&&!f.items.includes(tile)?'Objeto a tus pies. Pulsa INTERACTUAR.':'Avance confirmado.';
+ f.x=x;f.y=y;f.message=tile==='~'?'Zona peligrosa: pérdida de oxígeno y daño al traje.':tile==='S'?'Esclusa de retorno. Interactúa para finalizar.':['K','O','C','M','L','A','H'].includes(tile)&&!f.items.includes(tile)?'Objeto a tus pies. Pulsa INTERACTUAR.':'Avance confirmado.';
  if(tile==='~')f.health=Math.max(0,f.health-10);
- fieldAdvance(s,tile==='~'?5:1);break;
+ fieldAdvance(s,(tile==='~'?5:1)+(f.horror?.stealth?1:0));break;
 }
 case 'fieldInteract':{
- const f=s.field,tile=fieldTile(FIELD_MAPS[f.map],f.x,f.y);
+ const f=s.field,tile=fieldTile(fieldLayout(f),f.x,f.y);
  if(tile==='S'){if(f.steps===0)return fail('Explora antes de volver, o usa evacuación.');fieldFinish(s,true,f.items.includes('O')?'Objetivo recuperado y equipo a salvo':'Retirada sin objetivo principal');break;}
- if(!['K','O','C','M','L'].includes(tile)||f.items.includes(tile))return fail('Nada pendiente que recoger aquí.');
+ if(!(f.horror?['K','O','C','M','L','A','H']:['K','O','C','M','L']).includes(tile)||f.items.includes(tile))return fail('Nada pendiente que recoger aquí.');
  if(tile==='O'&&!f.items.includes('K'))return fail('El terminal requiere autorización de la tarjeta.');
- f.items.push(tile);
- if(tile==='M'){f.health=Math.min(100,f.health+35);f.message='Kit médico: traje estabilizado (+35 integridad).';}
+ if(tile==='H'&&!f.horror?.decoded)return fail('Depósito oculto: descifra el registro.');f.items.push(tile);
+ if(tile==='A'){f.oxygen=Math.min(140,f.oxygen+30);f.message='Botella auxiliar: +30 oxígeno.';}else if(tile==='H')f.message='Archivo secreto recuperado. +8 datos al extraerlo.';else if(tile==='L'&&f.horror){f.horror.lastLog=FIELD_THREATS[f.map].log;f.message='Registro leído. Descifra la frecuencia.';}
+ else if(tile==='M'){f.health=Math.min(100,f.health+35);f.message='Kit médico: traje estabilizado (+35 integridad).';}
  else f.message=({K:'Tarjeta recuperada. El mamparo de seguridad está desbloqueado.',O:'Objetivo asegurado. Regresa a la esclusa.',C:'Caja de repuestos asegurada. Extráela a la nave.',L:'Registro científico recuperado. Extráelo a la nave.'})[tile];
  fieldAdvance(s,1);break;
 }
@@ -646,7 +763,7 @@ function syncAmbience(gesture=false){
  try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioContext??=new AC();if(gesture&&audioContext.state==='suspended')audioContext.resume().catch(()=>{});
  if(audioContext.state!=='running'&&!gesture)return;
  if(!ambience){const gain=audioContext.createGain();gain.gain.value=.013;gain.connect(audioContext.destination);const osc=[0,1].map(i=>{const o=audioContext.createOscillator();o.type=i?'sine':'triangle';o.connect(gain);o.start();return o;});ambience={gain,osc};}
- const tones=STATION_TONES[activeStation]||STATION_TONES.bridge,critical=s.systems.hull<35||s.systems.life<35;
+ const fieldTone=s.field?.horror?({drone:[39,58],stalker:[31,47],echo:[43,46]}[FIELD_THREATS[s.field.map].type]):null;const tones=fieldTone||STATION_TONES[activeStation]||STATION_TONES.bridge,critical=s.systems.hull<35||s.systems.life<35||!!s.field?.horror?.enemy.alert;
  ambience.osc.forEach((o,i)=>o.frequency.setTargetAtTime(tones[i]*(critical?.86:1),audioContext.currentTime,.45));
  ambience.gain.gain.setTargetAtTime(s.gameOver?.004:critical?.021:.013,audioContext.currentTime,.4);
  }catch{}
@@ -695,7 +812,7 @@ function renderSurface(p){
  const d=el('div','surface-site'),title=el('strong','',site.title),desc=el('span','',site.completed?`TERMINADA · ${site.outcome==='success'?'Hallazgo':'Retirada'}`:`Dificultad ${site.difficulty}/6 · Potencial ${site.reward} datos`),button=el('button','',site.completed?'EXPLORADO':surfaceSelection===site.id?'ENCLAVE SELECCIONADO':'SELECCIONAR ENCLAVE');
  button.disabled=!p.scanned||!canEVA||site.completed||s.gameOver||!!s.pending;button.setAttribute('aria-pressed',String(surfaceSelection===site.id));button.addEventListener('click',()=>{surfaceSelection=site.id;renderSurface(p);($('surfaceRoutes').querySelector('button[aria-pressed="true"]')||$('fieldStart')).focus();});d.append(title,desc,button);holder.append(d);}
  const chosen=p.sites.find(site=>site.id===surfaceSelection),brief=chosen&&p.scanned&&canLand?surfaceBrief(s,chosen.id,surfaceRoute):null;
- const teamForEVA=[t1.value,t2.value];$('fieldStart').disabled=!fieldReady(s,surfaceSelection,teamForEVA);const fieldId=fieldMapId(s,surfaceSelection);$('fieldBrief').textContent=p.scanned&&surfaceSelection!==null&&fieldId?FIELD_MAPS[fieldId].name+' · '+FIELD_MAPS[fieldId].description:'Escanea y selecciona un enclave para desplegar el equipo.';
+ const teamForEVA=[t1.value,t2.value];$('fieldStart').disabled=!fieldReady(s,surfaceSelection,teamForEVA);const fieldId=$('fieldMode').value==='horror'?fieldHorrorMap(s,surfaceSelection):fieldMapId(s,surfaceSelection);$('fieldBrief').textContent=p.scanned&&surfaceSelection!==null&&fieldId?FIELD_MAPS[fieldId].name+' · '+FIELD_MAPS[fieldId].description:'Escanea y selecciona un enclave para desplegar el equipo.';
  const map=$('surfaceRoutes');map.replaceChildren();map.dataset.biome=canLand?p.biome:'orbital';$('surfacePlan').hidden=!brief;
  if(!brief){$('expOdds').textContent='Selecciona un lugar disponible para la expedición.';$('surfaceDeploy').disabled=true;return;}
  const origin=el('div','tactical-origin','◉ ZONA DE ATERRIZAJE'),branches=el('div','tactical-branches'),dest=el('div','tactical-destination','◇ '+chosen.title);map.append(origin,branches,dest);
@@ -704,20 +821,21 @@ function renderSurface(p){
  $('expOdds').textContent=`Éxito estimado: ${Math.round(expeditionChance(s,team,chosen,$('expApproach').value,surfaceRoute)*100)}% · ${brief.oxygen} oxígeno, ${brief.food} raciones${healthy?'':' · equipo herido'}`;
  $('surfaceDeploy').disabled=s.gameOver||!!s.pending||!healthy||s.resources.oxygen<brief.oxygen||s.resources.food<brief.food;
 }
-for(const id of ['expCrew1','expCrew2','expApproach'])$(id).addEventListener('change',()=>renderSurface(current(s)));
+for(const id of ['expCrew1','expCrew2','expApproach','fieldMode'])$(id).addEventListener('change',()=>renderSurface(current(s)));
 $('surfaceDeploy').addEventListener('click',()=>run('expedition',{site:surfaceSelection,team:[$('expCrew1').value,$('expCrew2').value],approach:$('expApproach').value,route:surfaceRoute}));
-$('fieldStart').addEventListener('click',()=>{run('fieldStart',{site:surfaceSelection,team:[$('expCrew1').value,$('expCrew2').value]});if(s.field)$('fieldCanvas').focus();});
+$('fieldStart').addEventListener('click',()=>{run('fieldStart',{site:surfaceSelection,team:[$('expCrew1').value,$('expCrew2').value],mode:$('fieldMode').value});if(s.field)$('fieldCanvas').focus();});
 function fieldAction(type,payload){
  if(!s.field)return;const out=act(s,type,payload);
  if(!out.ok){$('fieldMessage').textContent=out.error;return;}
- s=out.state;save();if(s.field){renderField();return;}sound(s.gameOver?'danger':'confirm');render();$('fieldStart').focus();const report=s.expeditionHistory[0];setBanner(s.gameOver?'MISIÓN TERMINADA · Consulta la bitácora.':report?.success?'Equipo recuperado con el objetivo. Consulta la bitácora.':'Expedición terminada sin objetivo principal. Consulta la bitácora.');
+ const previous=s.field;s=out.state;save();if(s.field){if(s.field.health<previous.health)sound('danger');else if(type==='fieldPulse')sound('jump');else if(type==='fieldInteract'||type==='fieldDecode')sound('confirm');syncAmbience();renderField();return;}sound(s.gameOver?'danger':'confirm');render();$('fieldStart').focus();const report=s.expeditionHistory[0];setBanner(s.gameOver?'MISIÓN TERMINADA · Consulta la bitácora.':report?.success?'Equipo recuperado con el objetivo. Consulta la bitácora.':'Expedición terminada sin objetivo principal. Consulta la bitácora.');
 }
-const FIELD_LABELS={K:'Tarjeta de acceso',O:'Objetivo científico',C:'Repuestos',M:'Kit médico (usado)',L:'Registro científico'};
+const FIELD_LABELS={K:'Tarjeta de acceso',O:'Objetivo científico',C:'Repuestos',M:'Kit médico (usado)',L:'Registro científico',A:'Botella auxiliar (usada)',H:'Archivo secreto'};
 function renderField(){
  const f=s.field,section=$('fieldActive');section.hidden=!f;document.body.classList.toggle('eva-active',!!f);
  document.querySelectorAll('.station-tab').forEach(b=>{b.disabled=!!f&&b.dataset.station!=='surface';});
  if(!f)return;
- const map=FIELD_MAPS[f.map],canvas=$('fieldCanvas'),ctx=canvas.getContext('2d');$('fieldTitle').textContent=map.name;$('fieldSuit').textContent=f.health+'%';$('fieldAir').textContent=f.oxygen+'%';$('fieldSteps').textContent=String(f.steps);
+ const map=fieldLayout(f),canvas=$('fieldCanvas'),ctx=canvas.getContext('2d');$('fieldTitle').textContent=map.name;$('fieldSuit').textContent=f.health+'%';$('fieldAir').textContent=f.oxygen+'%';$('fieldSteps').textContent=String(f.steps);
+ const horror=f.horror;$('fieldSurvival').hidden=!horror;if(horror){const threat=FIELD_THREATS[f.map];$('fieldAmmo').textContent=String(horror.ammo);$('fieldThreat').textContent=horror.enemy.hp===0?'NEUTRALIZADA':horror.enemy.alert?'CONTACTO · '+threat.name:'SEÑAL DÉBIL · '+threat.name;$('fieldStealth').setAttribute('aria-pressed',String(horror.stealth));$('fieldStealth').textContent=horror.stealth?'SIGILO: ON':'SIGILO: OFF';$('fieldPulse').disabled=horror.ammo===0||horror.enemy.hp===0;$('fieldLog').textContent=horror.lastLog||'Sin registros descifrados.';$('fieldDecode').disabled=!f.items.includes('L')||horror.decoded;$('fieldDecode').textContent=horror.decoded?'FRECUENCIA VERIFICADA':'DESCIFRAR';$('fieldAir').textContent=f.oxygen+'/140';}
  $('fieldMessage').textContent=f.message;$('fieldInventory').textContent=f.items.length?f.items.map(k=>FIELD_LABELS[k]).join(' · '):'Sin objetos recuperados';
  $('fieldObjective').textContent=f.items.includes('O')?'REGRESA A LA ESCLUSA':f.items.includes('K')?'RECUPERA EL OBJETIVO':'BUSCA LA TARJETA DE ACCESO';
  $('fieldPosition').textContent='Columna '+(f.x+1)+', fila '+(f.y+1)+' · '+({'#':'Muro',S:'Esclusa',D:'Mamparo',O:'Objetivo',K:'Tarjeta',C:'Repuestos',L:'Registro',M:'Kit médico','~':'Peligro',P:'Patrulla'}[fieldTile(map,f.x,f.y)]||'Pasillo');
@@ -727,24 +845,27 @@ function renderField(){
  const rect=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h)};
  for(let y=0;y<map.rows.length;y++)for(let x=0;x<map.rows[y].length;x++){
  const t=fieldTile(map,x,y),px=x*T,py=y*T;
- rect(px,py,T,T,floor);rect(px+1,py+1,T-2,T-2,(x+y)%2===0?floor:wall);rect(px+2,py+T-3,T-4,1,'#0005');
+ rect(px,py,T,T,floor);rect(px+1,py+1,T-2,T-2,(x+y)%2===0?floor:wall);rect(px+2,py+T-3,T-4,1,'#0005');if(horror&&t!=='#'){rect(px+3,py+3,2,2,edge);rect(px+T-5,py+3,2,2,edge);if((x*19+y*7)%7===0){rect(px+9,py+8,12,1,'#0005');rect(px+14,py+9,1,9,'#0005');}}
  if(t==='#'){rect(px,py,T,T,wall);rect(px+2,py+2,T-4,5,edge);rect(px+2,py+9,T-4,T-12,'#101923');rect(px+3,py+T-7,T-6,3,edge);if((x*7+y*3)%5===0){rect(px+8,py+11,16,10,wall);rect(px+11,py+13,10,2,light);}continue;}
  if(t==='~'){rect(px+2,py+2,T-4,T-4,danger);for(let i=0;i<3;i++)rect(px+4+i*8,py+5+(i%2)*8,4,17,light);}
  if(t==='P'){rect(px+4,py+T/2,T-8,2,danger);rect(px+T/2,py+4,2,T-8,danger);}
  if(t==='D'){rect(px+1,py+2,T-2,T-4,f.items.includes('K')?floor:edge);rect(px+4,py+5,5,T-10,light);rect(px+T-9,py+5,5,T-10,light);if(!f.items.includes('K'))rect(px+9,py+7,T-18,T-14,'#16252d');}
  if(t==='S'){rect(px+3,py+3,T-6,T-6,'#184a49');rect(px+6,py+6,T-12,3,'#8cf4d5');rect(px+9,py+11,T-18,16,'#b0ded2');}
- if(['K','O','C','M','L'].includes(t)&&!f.items.includes(t)){
- const col={K:'#f3ce79',O:'#d7a1ff',C:'#dba36c',M:'#a4ecd7',L:'#86cffa'}[t];rect(px+7,py+8,18,16,'#081219');rect(px+9,py+10,14,12,col);rect(px+12,py+13,8,2,'#22313c');ctx.fillStyle='#06111b';ctx.font='bold 9px monospace';ctx.fillText(t,px+13,py+21);}
+ if(['K','O','C','M','L','A','H'].includes(t)&&!f.items.includes(t)&&(t!=='H'||horror?.decoded)){
+ const col={K:'#f3ce79',O:'#d7a1ff',C:'#dba36c',M:'#a4ecd7',L:'#86cffa',A:'#b9efe4',H:'#e2a7ff'}[t];rect(px+7,py+8,18,16,'#081219');rect(px+9,py+10,14,12,col);rect(px+12,py+13,8,2,'#22313c');ctx.fillStyle='#06111b';ctx.font='bold 9px monospace';ctx.fillText(t,px+13,py+21);}
  }
- const patrol=fieldPatrol(map,f.steps);if(patrol){const px=patrol.x*T,py=patrol.y*T;rect(px+6,py+10,20,13,'#bc5758');rect(px+11,py+6,10,20,'#863f50');rect(px+10,py+12,12,3,'#ffbb9e');}
+ const patrol=fieldEnemyPosition(f);if(patrol){const px=patrol.x*T,py=patrol.y*T,type=horror?FIELD_THREATS[f.map].type:'drone';rect(px+5,py+25,22,4,'#020609');if(type==='stalker'){for(const [dx,dy] of [[4,5],[22,5],[4,20],[22,20]])rect(px+dx,py+dy,5,9,'#a6697b');rect(px+9,py+8,14,17,'#622e45');rect(px+13,py+13,6,4,'#f0a2b5');}else if(type==='echo'){rect(px+9,py+4,14,21,'#514475');rect(px+13,py+7,6,10,'#c4a4e7');rect(px+8,py+24,16,3,'#8064af');}else{rect(px+6,py+10,20,13,'#bc5758');rect(px+11,py+6,10,20,'#863f50');rect(px+10,py+12,12,3,'#ffbb9e');}}
  const px=f.x*T,py=f.y*T;rect(px+7,py+25,18,4,'#02070d');rect(px+9,py+17,5,9,'#b7cbd1');rect(px+18,py+17,5,9,'#b7cbd1');rect(px+7,py+11,18,9,'#e1e9d8');rect(px+11,py+4,10,11,'#d6e9e4');rect(px+12,py+7,8,5,'#245d73');rect(px+6,py+13,4,8,'#d6e9e4');rect(px+22,py+13,4,8,'#d6e9e4');
+ if(horror){const known=new Set(horror.seen);for(let y=0;y<11;y++)for(let x=0;x<17;x++){const d=Math.abs(x-f.x)+Math.abs(y-f.y);if(!known.has(y*17+x))rect(x*T,y*T,T,T,'#030710f2');else if(d>4)rect(x*T,y*T,T,T,'#030710b8');else if(d>2)rect(x*T,y*T,T,T,'#03071050');}const glow=ctx.createRadialGradient(px+16,py+16,14,px+16,py+16,112);glow.addColorStop(0,'#ddf9d322');glow.addColorStop(1,'#03071000');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);}
  ctx.strokeStyle='#adffe3';ctx.lineWidth=1;ctx.strokeRect(px+1.5,py+1.5,T-3,T-3);
  canvas.setAttribute('aria-label',map.name+' · '+$('fieldPosition').textContent);
 }
 document.querySelectorAll('[data-field-dir]').forEach(b=>b.addEventListener('click',()=>fieldAction('fieldMove',{direction:b.dataset.fieldDir})));
 $('fieldInteract').addEventListener('click',()=>fieldAction('fieldInteract'));
+$('fieldStealth').addEventListener('click',()=>fieldAction('fieldStealth'));$('fieldPulse').addEventListener('click',()=>fieldAction('fieldPulse'));$('fieldWait').addEventListener('click',()=>fieldAction('fieldWait'));$('fieldDecode').addEventListener('click',()=>fieldAction('fieldDecode',{channel:Number($('fieldChannel').value)}));
 $('fieldAbort').addEventListener('click',()=>{if(confirm('¿Evacuar? Perderás la carga recuperada y el enclave quedará cerrado.'))fieldAction('fieldAbort');});
-$('fieldCanvas').addEventListener('keydown',event=>{if(event.altKey||event.ctrlKey||event.metaKey)return;const key=event.key.toLowerCase(),dir={arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'}[key];if(dir){event.preventDefault();fieldAction('fieldMove',{direction:dir});}else if(key==='e'||key===' '){event.preventDefault();fieldAction('fieldInteract');}});
+$('fieldCanvas').addEventListener('keydown',event=>{if(event.altKey||event.ctrlKey||event.metaKey)return;const key=event.key.toLowerCase(),dir={arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'}[key];if(dir){event.preventDefault();fieldAction('fieldMove',{direction:dir});}else if(key==='e'||key===' '){event.preventDefault();fieldAction('fieldInteract');}else if(key==='q'){event.preventDefault();fieldAction('fieldStealth');}else if(key==='f'){event.preventDefault();fieldAction('fieldPulse');}else if(key==='r'){event.preventDefault();fieldAction('fieldWait');}});
+let padLast=0,padButtons=[];function pollFieldPad(now){if(s.field&&activeStation==='surface'&&!document.hidden&&!$('decision').open&&navigator.getGamepads){const pad=Array.from(navigator.getGamepads()).find(p=>p?.connected&&p.mapping==='standard');if(pad){const down=i=>!!pad.buttons[i]?.pressed;const dir=down(12)||pad.axes[1]<-.6?'up':down(13)||pad.axes[1]>.6?'down':down(14)||pad.axes[0]<-.6?'left':down(15)||pad.axes[0]>.6?'right':null;const actions={0:'fieldInteract',2:'fieldPulse',3:'fieldStealth',1:'fieldWait'};if(dir&&now-padLast>230){fieldAction('fieldMove',{direction:dir});padLast=now;}else for(const [i,action] of Object.entries(actions))if(down(Number(i))&&!padButtons[i]){fieldAction(action);break;}padButtons=pad.buttons.map(b=>b.pressed);}else padButtons=[];}else padButtons=[];requestAnimationFrame(pollFieldPad);}requestAnimationFrame(pollFieldPad);
 
 function renderStories(){
  const holder=$('storyArcs');holder.replaceChildren();

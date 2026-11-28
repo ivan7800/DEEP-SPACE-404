@@ -36,6 +36,7 @@ with sync_playwright() as p:
         page.locator('#surfaceRoutes button').nth(1).click()
         assert '16 oxígeno' in page.locator('#expOdds').inner_text()
         assert page.locator('#surfaceRoutes button').nth(1).get_attribute('aria-pressed')=='true'
+    page.locator('#fieldMode').select_option('classic')
     page.locator('#fieldStart').click()
     assert page.locator('#fieldActive').is_visible()
     assert page.locator('#fieldCanvas').is_visible()
