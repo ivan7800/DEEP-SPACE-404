@@ -1,5 +1,6 @@
 """Visual fixture coverage, not a progression playthrough. Fixtures use the real engine and validate before loading."""
 import json
+import base64
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 OUT=Path('qa-screenshots/visual');OUT.mkdir(parents=True,exist_ok=True)
@@ -45,7 +46,8 @@ with sync_playwright() as p:
     assert portraits.evaluate_all('els=>new Set(els.map(c=>c.toDataURL())).size')==5
     for i in range(5):
         assert portraits.nth(i).evaluate('c=>c.width===84 && c.height===104')
-        portraits.nth(i).screenshot(path=str(OUT/('portrait-'+str(i+1)+'.png')))
+        data=portraits.nth(i).evaluate('c=>c.toDataURL()').split(',',1)[1]
+        (OUT/('portrait-'+str(i+1)+'.png')).write_bytes(base64.b64decode(data))
     page.locator('#crew').screenshot(path=str(OUT/'crew-panel.png'))
     page.set_viewport_size({'width':390,'height':844})
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
