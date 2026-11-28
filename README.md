@@ -86,3 +86,4 @@ Quince cubiertas basadas en cuatro familias de planos diseñadas explícitamente
 
 ## 2.3.0 — Original artwork
 Generated original 4×4 transparent atlas, 32×32 cells, integrated in actual EVA renderer and room furniture. Existing graphics remain fallback if loading fails. Material detail and lighting are cached; fog and all collision geometry remain intact. Cutaway retains room coordinates. No new gameplay systems or save changes. Concept mockups are not gameplay screenshots.
+- Exterior original de AURORA y tres siluetas hostiles rediseñadas; tira de salud real de los cinco tripulantes. No se han añadido armas, drones, escudos estratégicos ni otros sistemas ficticios de las maquetas.
