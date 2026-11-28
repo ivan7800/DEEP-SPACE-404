@@ -1,8 +1,8 @@
 /* DEEP SPACE 404: offline shell scoped to the GitHub Pages repository path. */
 const ROOT=new URL(self.registration.scope);
 const CACHE_PREFIX='deep-space-404-'+encodeURIComponent(ROOT.pathname)+'-';
-const CACHE=CACHE_PREFIX+'v1.7.1';
-const ASSETS=['./','./index.html','./style.css','./game.js','./manifest.webmanifest','./icon.svg'];
+const CACHE=CACHE_PREFIX+'v2.0.0';
+const ASSETS=['./','./index.html','./style.css','./game.js','./manifest.webmanifest','./icon.svg','./assets/backgrounds/frontier.svg','./assets/backgrounds/ash.svg','./assets/backgrounds/graveyard.svg','./assets/backgrounds/crystal.svg','./assets/backgrounds/echoes.svg','./assets/backgrounds/erebus.svg','./assets/backgrounds/threshold.svg','./assets/ships/aurora-cutaway.svg','./assets/ships/icaro.svg','./assets/ships/erebus.svg','./assets/ships/custodio.svg'];
 const ALLOWED=new Set(ASSETS.map(asset=>new URL(asset,ROOT).pathname));
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));

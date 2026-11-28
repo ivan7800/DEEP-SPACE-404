@@ -11,6 +11,11 @@ with sync_playwright() as p:
         page.locator('#welcomeStart').click()
     def station(name):
         page.locator(f'.station-tab[data-station="{name}"]').click()
+    assert page.locator('.ship-cutaway').evaluate('(img)=>img.complete && img.naturalWidth>0')
+    assert page.locator('#tacticalRooms button').count()==10
+    assert page.locator('#tacticalCrew .deck-crew').count()==5
+    page.locator('[data-room="engine"]').click()
+    assert page.locator('body').get_attribute('data-station')=='engineering'
     station('orbital')
     page.locator('#scan').click()
     assert page.locator('#scan').is_disabled()
