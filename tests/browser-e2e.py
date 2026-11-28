@@ -80,8 +80,33 @@ with sync_playwright() as p:
         page.locator('#welcomeStart').click()
     assert page.locator('#fieldStealth').get_attribute('aria-pressed')=='true'
     assert page.locator('#fieldAir').inner_text()=='138/140'
+    # Cryo lift: access requires the actual terminal clue, then transitions preserve the save.
+    page.locator('#fieldCanvas').press('e')
+    assert 'Ascensor bloqueado' in page.locator('#fieldMessage').inner_text()
+    page.locator('#fieldCanvas').press('ArrowRight')
+    page.locator('#fieldCanvas').press('ArrowRight')
+    page.locator('#fieldCanvas').press('e')
+    page.locator('#fieldSurvival details summary').click()
+    assert 'Canal 3' in page.locator('#fieldLog').inner_text()
+    page.locator('#fieldChannel').select_option('3')
+    page.locator('#fieldDecode').click()
+    page.locator('#fieldCanvas').press('ArrowLeft')
+    page.locator('#fieldCanvas').press('ArrowLeft')
+    page.locator('#fieldCanvas').press('e')
+    assert 'cámara de muestras' in page.locator('#fieldTitle').inner_text()
+    page.reload(wait_until='networkidle')
+    if page.locator('#welcome').evaluate('(e)=>e.open'):
+        page.locator('#welcomeStart').click()
+    assert 'cámara de muestras' in page.locator('#fieldTitle').inner_text()
+    page.locator('#fieldCanvas').press('e')
+    assert page.locator('#fieldTitle').inner_text()=='Cripta de refrigeración'
+    page.locator('#audioToggle').click()
+    assert page.locator('#audioToggle').get_attribute('aria-pressed')=='true'
+    page.locator('#audioToggle').click()
+    assert page.locator('#audioToggle').get_attribute('aria-pressed')=='false'
+    before_pad=int(page.locator('#fieldSteps').inner_text())
     page.evaluate("""() => { const pad={connected:true,mapping:'standard',axes:[0,0],buttons:Array.from({length:17},()=>({pressed:false}))}; Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[pad]}); window.testPad=pad; pad.buttons[15].pressed=true; }""")
-    page.wait_for_function("Number(document.getElementById('fieldSteps').textContent)>=2")
+    page.wait_for_function("n => Number(document.getElementById('fieldSteps').textContent)>n",arg=before_pad)
     page.evaluate("window.testPad.buttons[15].pressed=false")
     page.locator('#fieldCanvas').press('f')
     assert 'blanco' in page.locator('#fieldMessage').inner_text()
@@ -118,6 +143,52 @@ with sync_playwright() as p:
     page.set_viewport_size({'width':390,'height':844})
     assert page.locator('#destinationSelect').is_visible()
     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2'), page.evaluate('''() => ({width:innerWidth,actual:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+3 && !e.closest('.atlas-scroll') && e.getBoundingClientRect().width>0).slice(0,12).map(e=>[e.tagName,e.id,e.className?.baseVal||e.className,Math.round(e.getBoundingClientRect().right)])})''')
+    # New campaign in the real UI, including save persistence and chapter gate.
+    page.set_viewport_size({'width':1280,'height':800})
+    station('bridge')
+    page.once('dialog',lambda dialog:dialog.accept())
+    page.locator('#campaignNew').click()
+    assert 'La última frontera' in page.locator('#campaignHeading').inner_text()
+    assert page.locator('#campaignChoices button').first.is_disabled()
+    assert page.locator('#end').is_disabled()
+    station('orbital')
+    page.locator('#scan').click()
+    station('bridge')
+    assert page.locator('#campaignChoices button').first.is_enabled()
+    page.locator('#campaignChoices button').first.click()
+    assert 'Los que no regresaron' in page.locator('#campaignHeading').inner_text()
+    page.locator('#campaignRoute').click()
+    assert page.locator('#destinationSelect').input_value()=='11'
+    # Follow authored route while resolving random encounters.
+    for _ in range(12):
+        if page.locator('#galaxyMap .star-node.current').get_attribute('data-star-id')=='11':
+            break
+        page.locator('#nextHop').click()
+        if page.locator('#decision').evaluate('(e)=>e.open'):
+            page.locator('#options button:not([disabled])').first.click()
+    assert page.locator('#galaxyMap .star-node.current').get_attribute('data-star-id')=='11'
+    station('orbital')
+    page.locator('#scan').click()
+    station('bridge')
+    page.locator('#campaignFight').click()
+    assert page.locator('#campaignCombat').is_visible()
+    assert 'Fragata Ícaro' in page.locator('#combatName').inner_text()
+    assert page.locator('.station-tab[data-station="nav"]').is_disabled()
+    page.locator('#combatActions button').filter(has_text='Pulso iónico').click()
+    assert 'TURNO 2' in page.locator('#combatStatus').inner_text()
+    page.reload(wait_until='networkidle')
+    if page.locator('#welcome').evaluate('(e)=>e.open'):
+        page.locator('#welcomeStart').click()
+    assert page.locator('#campaignCombat').is_visible()
+    assert 'TURNO 2' in page.locator('#combatStatus').inner_text()
+    for _ in range(10):
+        if not page.locator('#campaignCombat').is_visible():
+            break
+        page.locator('#combatActions button').filter(has_text='Láser').click()
+    assert not page.locator('#campaignCombat').is_visible()
+    assert page.locator('#campaignChoices button').first.is_enabled()
+    page.locator('#campaignChoices button').first.click()
+    assert 'El jardín imposible' in page.locator('#campaignHeading').inner_text()
     assert not errors,errors
     browser.close()
     print('E2E PASS: stations, scan, navigation, surface route if landable, engineering, crew, export, reload')

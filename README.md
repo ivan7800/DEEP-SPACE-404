@@ -1,6 +1,13 @@
-# DEEP SPACE 404 — AURORA v1.4.0 Survival EVA RC
+# DEEP SPACE 404 — AURORA v1.5.0 Hécate RC
 Simulador espacial local-first. 72 sistemas en Expanse o 24 en Clásico, cinco tripulantes, siete estaciones de mando y tres líneas narrativas. 
 [Jugar en GitHub Pages](https://ivan7800.github.io/DEEP-SPACE-404/).
+
+## Novedades v1.5.0
+- Campaña Hécate independiente, accesible desde el puente; siete capítulos con destinos fijos, decisiones, cinco finales y secretos de los cinco tripulantes.
+- Tres contactos orbitales con patrones de intención, escudos, láser, pulso iónico, misiles, reparación y retirada. Combate por turnos, no simulación en tiempo real.
+- Tres facciones con reputación, siete puertos de comercio y tres intercambios por puerto. Logística específica de campaña: balizas por primer escaneo (+3 FTL, +2 oxígeno, +1 ración, +1 repuesto) y relevo al cerrar capítulos (+20 FTL, +14 oxígeno, +8 raciones, restauración parcial).
+- La campaña exige los siete capítulos antes del desenlace. Clásico y Expanse conservan el objetivo anterior; partidas existentes sin campaña se conservan.
+- Tres plantas secundarias opcionales (Cripta, Osario, Relé), ascensores desbloqueables y archivos recuperables. Tres motivos musicales originales sintetizados (puente, EVA, combate) y alternancia de postura del astronauta por paso. RC: no incluye animación continua ni validación humana completa.
 
 ## Novedades v1.4.0
 - Survival EVA por defecto en interfaz, Clásico seleccionable y guardados activos intactos.
