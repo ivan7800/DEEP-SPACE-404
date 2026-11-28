@@ -50,6 +50,20 @@ with sync_playwright() as p:
     page.set_viewport_size({'width':390,'height':844})
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
     page.screenshot(path=str(OUT/'crew-mobile.png'),full_page=True)
+    page.set_viewport_size({'width':1280,'height':800})
+    # Rendering fixtures for the five actual outcome IDs; not progression evidence.
+    endings={'truth':[0,0,0,0,0,0,0],'archive':[1,1,1,1,1,1,0],'seal':[0,1,2,0,1,2,1],'become':[2,2,2,2,2,2,2],'cross':[0,1,0,1,0,1,2]}
+    for outcome,choices in endings.items():
+        page.evaluate("""async choices=>{const A=await import('/src/engine.mjs'),s=A.initial('BH-ending','campaign');s.campaign.chapter=7;s.campaign.choices=choices;s.campaign.battles=[1,4,6];s.victory=true;s.gameOver=true;if(!A.validateSave(s))throw Error('invalid ending fixture');localStorage.setItem('deep-space-404-v1',JSON.stringify(s));const pref=JSON.parse(localStorage.getItem('deep-space-404-prefs-v1')||'{}');pref.station='bridge';localStorage.setItem('deep-space-404-prefs-v1',JSON.stringify(pref));}""",choices)
+        page.reload(wait_until='networkidle')
+        page.locator('#campaignEndingReplay').click()
+        page.locator('#cinemaNext').click()
+        image=page.locator('#cinemaIllustration')
+        assert image.get_attribute('src').endswith('ending-'+outcome+'.svg'),outcome
+        image.evaluate('(img)=>img.decode()')
+        assert image.evaluate('img=>img.naturalWidth===600')
+        image.screenshot(path=str(OUT/('ending-'+outcome+'.png')))
+        page.locator('#cinemaSkip').click()
     assert not errors,errors
     print('VISUAL FIXTURES PASS',json.dumps({'decks':len(signatures),'portraits':5,'errors':errors}))
     browser.close()

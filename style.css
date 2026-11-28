@@ -158,3 +158,5 @@ body[data-station]:not([data-station="bridge"]) .bridge-viewport,body[data-stati
 
 /* Deck material pass */
 .crew-portrait{width:84px;aspect-ratio:84/104;height:auto;image-rendering:pixelated;border-color:#809393}.member:has(.crew-portrait){grid-template-columns:84px minmax(0,1fr)}.field-art-head{background:#19272d;color:#d2d7cb;border-color:#798787}.eva-active-panel #fieldCanvas{max-width:900px;border:2px solid #7c8d8e;box-shadow:0 0 0 4px #131c23}.eva-active-panel{max-width:950px}.field-art-head{max-width:900px}.eva-objective{color:#f1d5a3}@media(max-width:480px){.crew-portrait{width:60px}.member:has(.crew-portrait){grid-template-columns:60px minmax(0,1fr)}}
+
+.cinema-art{background:#0a1119}.cinema-art #cinemaIllustration{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:contain}.chapter-art{aspect-ratio:2/1;max-height:220px}.chapter-art img{object-fit:contain;background:#080d15}.cinematic-dialog{width:min(800px,calc(100% - 24px))}
