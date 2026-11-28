@@ -78,3 +78,4 @@ Corte cenital original de AURORA con diez compartimentos y tripulación vinculad
 - Quince diseños de material, pasillos conectados según geometría, maquinaria de siluetas diferenciadas, marcas de zonas dibujadas solo sobre suelo libre. Mapas, IA, costes, colisiones y guardado intactos.
 - Cinco retratos de 84×104 con siluetas y facciones individuales y caché de retratos. Animación EVA direccional y pulso orientado al contacto.
 - Arte original programático; no se afirma calidad profesional de ilustración. Falta producción cinematográfica específica y revisión humana integral.
+- Quince ilustraciones originales independientes para siete capítulos, tres paneles del prólogo y cinco finales. Imágenes SVG 600×300 integradas y disponibles offline. Pruebas de fixtures visuales separadas del recorrido real de campaña.
