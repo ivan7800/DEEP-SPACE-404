@@ -105,6 +105,8 @@ with sync_playwright() as p:
     assert page.locator('#fieldTitle').inner_text()=='Cripta de refrigeración'
     page.locator('#audioToggle').click()
     assert page.locator('#audioToggle').get_attribute('aria-pressed')=='true'
+    page.locator('#soundVolume').fill('35')
+    assert page.locator('#soundLevel').inner_text()=='35%'
     page.locator('#audioToggle').click()
     assert page.locator('#audioToggle').get_attribute('aria-pressed')=='false'
     before_pad=int(page.locator('#fieldSteps').inner_text())
@@ -213,6 +215,22 @@ with sync_playwright() as p:
     assert 'El jardín imposible' in page.locator('#campaignHeading').inner_text()
     assert page.locator('#campaignPanel').is_visible()
     page.context.set_offline(False)
+    assert page.locator('#soundVolume').input_value()=='35'
+    # Import-equivalent completed campaign fixture tests the actual ending button and replay UI.
+    page.evaluate("""() => {const key='deep-space-404-v1',s=JSON.parse(localStorage.getItem(key));s.campaign.chapter=7;s.campaign.choices=[0,0,0,0,0,0,0];s.campaign.battles=[1,4,6];s.campaign.battle=null;s.pending=null;s.gameOver=false;s.victory=false;localStorage.setItem(key,JSON.stringify(s));}""")
+    page.reload(wait_until='networkidle')
+    assert page.locator('#end').is_enabled()
+    page.locator('#end').click()
+    assert page.locator('#cinematic').is_visible()
+    page.locator('#cinemaNext').click()
+    assert 'La última señal' in page.locator('#cinemaTitle').inner_text()
+    page.locator('#cinemaNext').click()
+    assert 'Ada Voss' in page.locator('#cinemaText').inner_text()
+    page.locator('#cinemaNext').click()
+    assert not page.locator('#cinematic').is_visible()
+    page.locator('#campaignEndingReplay').click()
+    assert page.locator('#cinematic').is_visible()
+    page.locator('#cinemaSkip').click()
     assert not errors,errors
     browser.close()
     print('E2E PASS: stations, scan, navigation, surface route if landable, engineering, crew, export, reload')
