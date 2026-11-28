@@ -1,4 +1,4 @@
-# DEEP SPACE 404 — AURORA v1.7.1 Hécate — QA RC
+# DEEP SPACE 404 — BLACK HORIZON v2.0.0 RC (primera revisión artística)
 Simulador espacial local-first. 72 sistemas en Expanse o 24 en Clásico, cinco tripulantes, siete estaciones de mando y tres líneas narrativas. 
 [Jugar en GitHub Pages](https://ivan7800.github.io/DEEP-SPACE-404/).
 
@@ -68,3 +68,8 @@ python -m playwright install chromium
 python tests/browser-e2e.py
 ```
 Exporta la partida JSON antes de actualizar. El almacenamiento es local, sin cuentas ni telemetría. Las pruebas de motor no sustituyen una campaña humana completa. No declarar estable hasta validar navegador, offline y equilibrio.
+
+## Black Horizon
+Corte cenital original de AURORA con diez compartimentos y tripulación vinculada a las asignaciones reales. Siete fondos regionales, tres adversarios y HUD táctico compacto. PWA precarga los recursos. Motor y guardados intactos. RC parcial: tilesets EVA, retratos, ilustraciones y audio todavía requieren una producción artística integral.
+
+- EVA: diez matrices de sprites de 16×16 originales (astronauta, tres amenazas y seis objetos), a escala 2× y con atlas SVG de referencia; contornos de pasillos según paredes adyacentes. Las geometrías originales no se modifican. Los sprites son pixel art creado en código, no ilustraciones profesionales dibujadas a mano.
