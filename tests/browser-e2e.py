@@ -133,6 +133,7 @@ with sync_playwright() as p:
     station('crew')
     assert page.locator('#crew .member').count()==5
     assert page.locator('#crew canvas.crew-portrait').count()==5
+    assert page.locator('#crew canvas.crew-portrait').evaluate_all('els=>els.every(c=>c.width===84 && c.height===104)')
     assert page.locator('#crew canvas.crew-portrait').evaluate_all("els=>new Set(els.map(c=>c.toDataURL())).size")==5
     page.locator('#theme').select_option('amber')
     assert page.locator('html').get_attribute('data-theme')=='amber'
