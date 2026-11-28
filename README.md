@@ -1,4 +1,4 @@
-# DEEP SPACE 404 — BLACK HORIZON v2.3.0 RC
+# DEEP SPACE 404 — BLACK HORIZON v2.4.0 RC
 Simulador espacial local-first. 72 sistemas en Expanse o 24 en Clásico, cinco tripulantes, siete estaciones de mando y tres líneas narrativas. 
 [Jugar en GitHub Pages](https://ivan7800.github.io/DEEP-SPACE-404/).
 
@@ -87,3 +87,6 @@ Quince cubiertas basadas en cuatro familias de planos diseñadas explícitamente
 ## 2.3.0 — Original artwork
 Generated original 4×4 transparent atlas, 32×32 cells, integrated in actual EVA renderer and room furniture. Existing graphics remain fallback if loading fails. Material detail and lighting are cached; fog and all collision geometry remain intact. Cutaway retains room coordinates. No new gameplay systems or save changes. Concept mockups are not gameplay screenshots.
 - Exterior original de AURORA y tres siluetas hostiles rediseñadas; tira de salud real de los cinco tripulantes. No se han añadido armas, drones, escudos estratégicos ni otros sistemas ficticios de las maquetas.
+
+## 2.4 — Tactical command deck
+Viewport-centered three-column command bridge on desktop, responsive stacked layout on smaller screens. Crew portraits, health and stress, recent mission log, direct existing scan/extraction/jump commands and station links. Settings and original briefing are disclosures; all original controls remain accessible. Optional native browser fullscreen. Numeric crew markers match sidebar. No engine or save changes. Browser tests cover layout and actions; physical device and artistic review remain separate.

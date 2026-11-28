@@ -6,3 +6,6 @@ Twelve primary and three annex designs, native 32×32 cell rendering. Each uses 
 
 ## Narrative plates
 Fifteen original 600×300 SVG compositions: seven chapter scenes, three prologue panels and five endings. Story text and decisions remain the engine's existing ones. These are programmatically composed vector illustrations, not hand-painted concept art. Each file is independently cached. Browser visual fixtures cover all fifteen EVA decks, the five portraits and five ending image selections; they are not substituted for full campaign playthroughs.
+
+## 2.4 command composition
+The bridge is a three-column viewport layout on desktop, with ship size constrained by its scene container, independently scrolling side rails, real crew portraits/health/stress and three latest log entries. Compact commands invoke the existing controls and mirror their disabled state. The original station panels, briefing, save/import/export, and campaign completion remain available. Numbered crew markers avoid long labels over room artwork. Mobile uses stacked content, not a miniature desktop canvas.

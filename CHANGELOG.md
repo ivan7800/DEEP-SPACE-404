@@ -13,3 +13,8 @@
 ## 2.2.0 RC
 - Room-based Survival EVA: 12 decks and 3 annexes, 4 plan families, 56 solid fixtures, legacy layout compatibility.
 - Compartment routing animation, creature-specific motion and local damage indicators.
+
+## 2.4.0 RC
+- Viewport command deck: crew and log rail, central interactive cutaway, orders rail with existing action handlers.
+- Compact settings and flight briefing disclosures, native fullscreen where supported, numbered crew markers, responsive layout.
+- New browser layout and command checks; unchanged simulation and save schema.

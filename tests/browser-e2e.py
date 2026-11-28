@@ -108,12 +108,14 @@ with sync_playwright() as p:
     assert 'cámara de muestras' in page.locator('#fieldTitle').inner_text()
     page.locator('#fieldCanvas').press('e')
     assert page.locator('#fieldTitle').inner_text()=='Cripta de refrigeración'
+    page.locator('#bhSettings summary').click()
     page.locator('#audioToggle').click()
     assert page.locator('#audioToggle').get_attribute('aria-pressed')=='true'
     page.locator('#soundVolume').fill('35')
     assert page.locator('#soundLevel').inner_text()=='35%'
     page.locator('#audioToggle').click()
     assert page.locator('#audioToggle').get_attribute('aria-pressed')=='false'
+    page.locator('#bhSettings summary').click()
     before_pad=int(page.locator('#fieldSteps').inner_text())
     page.evaluate("""() => { const pad={connected:true,mapping:'standard',axes:[0,0],buttons:Array.from({length:17},()=>({pressed:false}))}; Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[pad]}); window.testPad=pad; pad.buttons[15].pressed=true; }""")
     page.wait_for_function("n => Number(document.getElementById('fieldSteps').textContent)>n",arg=before_pad)
@@ -135,6 +137,7 @@ with sync_playwright() as p:
     assert page.locator('#crew canvas.crew-portrait').count()==5
     assert page.locator('#crew canvas.crew-portrait').evaluate_all('els=>els.every(c=>c.width===84 && c.height===104)')
     assert page.locator('#crew canvas.crew-portrait').evaluate_all("els=>new Set(els.map(c=>c.toDataURL())).size")==5
+    page.locator('#bhSettings summary').click()
     page.locator('#theme').select_option('amber')
     assert page.locator('html').get_attribute('data-theme')=='amber'
     with page.expect_download() as info:
