@@ -15,7 +15,13 @@ with sync_playwright() as p:
     page.locator('#scan').click()
     assert page.locator('#scan').is_disabled()
     station('nav')
-    assert page.locator('#galaxyMap button').count()==24
+    assert page.locator('#galaxyMap button').count()==72
+    assert page.locator('#destinationSelect option').count()==73
+    assert '72 SISTEMAS' in page.locator('#mapMode').inner_text()
+    assert page.locator('.station-scene').count()==7
+    page.locator('#destinationSelect').select_option('71')
+    assert 'RUTA' in page.locator('#routeInfo').inner_text()
+    assert 'Umbral negro' in page.locator('#regionIntel').inner_text()
     page.locator('#galaxyMap button.connected').first.click()
     assert page.locator('#routeInfo').inner_text()
     station('surface')
