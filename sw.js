@@ -1,7 +1,7 @@
 /* DEEP SPACE 404: offline shell scoped to the GitHub Pages repository path. */
 const ROOT=new URL(self.registration.scope);
 const CACHE_PREFIX='deep-space-404-'+encodeURIComponent(ROOT.pathname)+'-';
-const CACHE=CACHE_PREFIX+'v1.4.0';
+const CACHE=CACHE_PREFIX+'v1.5.0';
 const ASSETS=['./','./index.html','./style.css','./game.js','./manifest.webmanifest','./icon.svg'];
 const ALLOWED=new Set(ASSETS.map(asset=>new URL(asset,ROOT).pathname));
 self.addEventListener('install',event=>{
