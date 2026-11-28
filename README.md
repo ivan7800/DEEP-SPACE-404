@@ -3,7 +3,7 @@ Simulador espacial local-first. 72 sistemas en Expanse o 24 en Clásico, cinco t
 [Jugar en GitHub Pages](https://ivan7800.github.io/DEEP-SPACE-404/).
 
 ## Novedades v1.6.0
-- Rediseño del renderer Canvas: pixel art nativo con siete familias visuales, detalles específicos por entorno, sprites diferenciados, objetos dibujados sin letras, iluminación local, interpolación visual de movimiento y destello de daño. La simulación sigue por turnos; efectos desactivables y respeto a movimiento reducido.
+- Rediseño del renderer Canvas: pixel art nativo con siete familias visuales, detalles específicos por entorno, sprites diferenciados, objetos dibujados sin letras, tres diseños vectoriales exclusivos para los jefes orbitales y medidores de combate, iluminación local, interpolación visual de movimiento y destello de daño. La simulación sigue por turnos; efectos desactivables y respeto a movimiento reducido.
 - Siete registros narrativos ampliados, siete intervenciones de tripulación, 21 consecuencias de decisiones, archivo de capítulos y epílogo individual según salud, estrés y lealtad. No se modifica el objetivo ni la economía.
 - Sin nuevos recursos externos; compatible con guardados anteriores. El arte sigue siendo programático, no una colección de sprites profesionales dibujados a mano. Validación humana y hardware físico pendientes.
 

@@ -42,6 +42,7 @@ with sync_playwright() as p:
     assert page.locator('#fieldCanvas').is_visible()
     assert page.locator('#fieldArtLabel').inner_text()
     assert page.locator('#fieldTeam').inner_text()
+    assert page.locator('#fieldCanvas').evaluate("c=>new Set(Array.from(c.getContext('2d').getImageData(0,0,c.width,c.height).data).filter((v,i)=>i%4!==3)).size")>30
     assert page.locator('.station-tab[data-station="nav"]').is_disabled()
     page.locator('#fieldCanvas').press('ArrowLeft')
     assert 'bloqueado' in page.locator('#fieldMessage').inner_text()
@@ -178,6 +179,8 @@ with sync_playwright() as p:
     page.locator('#campaignFight').click()
     assert page.locator('#campaignCombat').is_visible()
     assert 'Fragata Ícaro' in page.locator('#combatName').inner_text()
+    assert page.locator('#combatRadar').get_attribute('data-boss')=='1'
+    assert page.locator('#hostileHullMeter').get_attribute('max')=='60'
     assert page.locator('.station-tab[data-station="nav"]').is_disabled()
     page.locator('#combatActions button').filter(has_text='Pulso iónico').click()
     assert 'TURNO 2' in page.locator('#combatStatus').inner_text()
