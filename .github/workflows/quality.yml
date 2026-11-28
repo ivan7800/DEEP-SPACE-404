@@ -27,6 +27,7 @@ jobs:
           python tests/browser-e2e.py
           python tests/browser-campaign.py
           python tests/browser-art.py
+          python tests/browser-command.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
