@@ -1,6 +1,12 @@
-# DEEP SPACE 404 — AURORA v1.6.0 Hécate — Dirección artística RC
+# DEEP SPACE 404 — AURORA v1.7.0 Hécate — Acabado RC
 Simulador espacial local-first. 72 sistemas en Expanse o 24 en Clásico, cinco tripulantes, siete estaciones de mando y tres líneas narrativas. 
 [Jugar en GitHub Pages](https://ivan7800.github.io/DEEP-SPACE-404/).
+
+## Novedades v1.7.0
+- 75 piezas decorativas colocadas manualmente en muros de los doce escenarios y tres plantas inferiores: criocámaras, perforadoras, raíces, altares, servidores, enfermería y maquinaria. No modifican colisiones ni geometría.
+- Cinco retratos pixel art originales generados a partir de formas dibujadas en Canvas, variantes de siluetas enemigas, prólogo y cinco epílogos ilustrados en secuencias de tres paneles. Reproducción manual, omisión y repetición.
+- Siete motivos musicales originales, capas de bajo y efectos diferenciados para pasos, recuperación, descifrado, combate, daño y salto FTL. Mezclador con volumen persistente; se silencian al ocultar la página. Manual actualizado, foco visible, movimiento reducido, menor actividad de sondeo del mando y cache de recuperación offline limitada a la versión instalada.
+- Sin recursos externos ni cambios de formato de guardado. El arte es programático; no se afirma equivalencia a arte profesional dibujado a mano ni a cinemáticas de vídeo.
 
 ## Novedades v1.6.0
 - Rediseño del renderer Canvas: pixel art nativo con siete familias visuales, detalles específicos por entorno, sprites diferenciados, objetos dibujados sin letras, tres diseños vectoriales exclusivos para los jefes orbitales y medidores de combate, iluminación local, interpolación visual de movimiento y destello de daño. La simulación sigue por turnos; efectos desactivables y respeto a movimiento reducido.

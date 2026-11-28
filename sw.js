@@ -1,7 +1,7 @@
 /* DEEP SPACE 404: offline shell scoped to the GitHub Pages repository path. */
 const ROOT=new URL(self.registration.scope);
 const CACHE_PREFIX='deep-space-404-'+encodeURIComponent(ROOT.pathname)+'-';
-const CACHE=CACHE_PREFIX+'v1.6.0';
+const CACHE=CACHE_PREFIX+'v1.7.0';
 const ASSETS=['./','./index.html','./style.css','./game.js','./manifest.webmanifest','./icon.svg'];
 const ALLOWED=new Set(ASSETS.map(asset=>new URL(asset,ROOT).pathname));
 self.addEventListener('install',event=>{
@@ -21,9 +21,9 @@ self.addEventListener('fetch',event=>{
    if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(request,copy)).catch(()=>{}));}
    return response;
   }catch{
-   const cached=await caches.match(request);
+   const cache=await caches.open(CACHE);const cached=await cache.match(request);
    if(cached)return cached;
-   if(request.mode==='navigate')return (await caches.match(new URL('./index.html',ROOT)))||Response.error();
+   if(request.mode==='navigate')return (await cache.match(new URL('./index.html',ROOT)))||Response.error();
    return Response.error();
   }
  })());
