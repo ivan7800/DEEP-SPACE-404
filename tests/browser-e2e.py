@@ -61,7 +61,7 @@ with sync_playwright() as p:
     assert page.locator('#galaxyMap .star-node.current').get_attribute('data-star-id')!='0'
     page.set_viewport_size({'width':390,'height':844})
     assert page.locator('#destinationSelect').is_visible()
-    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2')
+    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2'), page.evaluate('''() => ({width:innerWidth,actual:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+3 && !e.closest('.atlas-scroll') && e.getBoundingClientRect().width>0).slice(0,12).map(e=>[e.tagName,e.id,e.className?.baseVal||e.className,Math.round(e.getBoundingClientRect().right)])})''')
     assert not errors,errors
     browser.close()
     print('E2E PASS: stations, scan, navigation, surface route if landable, engineering, crew, export, reload')
