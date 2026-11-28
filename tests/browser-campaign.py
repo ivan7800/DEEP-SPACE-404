@@ -27,6 +27,9 @@ with sync_playwright() as p:
     snap('01-prologo')
     page.locator('#cinemaSkip').click()
     snap('02-black-horizon-deck')
+    page.screenshot(path=str(OUT/'02-command-viewport.png'),animations='disabled')
+    assert page.locator('#tacticalCrewStatus .tactical-crew-card').count()==5
+    assert page.locator('#bhOrders').is_visible()
     assert page.locator('#tacticalRooms button').count()==10
     s=state()
     assert s['campaign']['chapter']==0
