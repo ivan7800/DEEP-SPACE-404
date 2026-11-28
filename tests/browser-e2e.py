@@ -125,6 +125,8 @@ with sync_playwright() as p:
     page.locator('#applyPower').click()
     station('crew')
     assert page.locator('#crew .member').count()==5
+    assert page.locator('#crew canvas.crew-portrait').count()==5
+    assert page.locator('#crew canvas.crew-portrait').evaluate_all("els=>new Set(els.map(c=>c.toDataURL())).size")==5
     page.locator('#theme').select_option('amber')
     assert page.locator('html').get_attribute('data-theme')=='amber'
     with page.expect_download() as info:
@@ -151,6 +153,12 @@ with sync_playwright() as p:
     station('bridge')
     page.once('dialog',lambda dialog:dialog.accept())
     page.locator('#campaignNew').click()
+    assert page.locator('#cinematic').is_visible()
+    assert '87 AÑOS' in page.locator('#cinemaTitle').inner_text()
+    page.locator('#cinemaNext').click()
+    assert 'PUERTO AURORA' in page.locator('#cinemaTitle').inner_text()
+    page.locator('#cinemaSkip').click()
+    assert not page.locator('#cinematic').is_visible()
     assert 'La última frontera' in page.locator('#campaignHeading').inner_text()
     assert page.locator('#campaignChoices button').first.is_disabled()
     assert page.locator('#end').is_disabled()
@@ -197,6 +205,14 @@ with sync_playwright() as p:
     assert page.locator('#campaignChoices button').first.is_enabled()
     page.locator('#campaignChoices button').first.click()
     assert 'El jardín imposible' in page.locator('#campaignHeading').inner_text()
+    # Installed PWA shell remains playable offline and preserves current campaign.
+    page.evaluate('navigator.serviceWorker.ready')
+    page.wait_for_function('navigator.serviceWorker.controller !== null')
+    page.context.set_offline(True)
+    page.reload(wait_until='networkidle')
+    assert 'El jardín imposible' in page.locator('#campaignHeading').inner_text()
+    assert page.locator('#campaignPanel').is_visible()
+    page.context.set_offline(False)
     assert not errors,errors
     browser.close()
     print('E2E PASS: stations, scan, navigation, surface route if landable, engineering, crew, export, reload')
