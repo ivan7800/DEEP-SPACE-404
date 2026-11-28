@@ -14,5 +14,5 @@ test('station transition and reduced-motion guard exist',()=>{
 });
 test('telemetry and notices are driven by actual game render/actions',()=>{
  assert.match(app,/previousStats=new Map/);assert.match(app,/function setBanner\(t\)/);
- assert.match(app,/overviewDirective/);assert.match(sw,/CACHE_PREFIX\+'v1\.0\.2'/);
+ assert.match(app,/overviewDirective/);const version=read('README.md').match(/v(\d+\.\d+\.\d+)/)?.[1];assert.ok(version,'release version missing');assert.ok(sw.includes("CACHE_PREFIX+'v"+version+"'"),'cache and release versions must agree');
 });
